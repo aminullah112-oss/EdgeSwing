@@ -269,6 +269,40 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(self.calls, [dt.date(2026, 12, 14)])
         self.assertEqual(max(r["date"] for r in rows), "2026-12-14")
 
+    def test_unreadable_file_is_skipped_not_stalled(self):
+        bad = dt.date(2026, 10, 20)  # inside the backfill range (first-run forward window starts 2026-11-11)
+        ok = gold.fetch_gold_bars
+
+        def fake(day, etfs):
+            if day == bad:
+                raise RuntimeError("Unable to fetch/parse https://x/cm20OCT2026bhav.csv.zip: No valid EQ-series OHLCV rows found")
+            return ok(day, etfs)
+        gold.fetch_gold_bars = fake
+        rows, log = gold.update([], dt.date(2026, 12, 11), budget_s=60)
+        dates = {r["date"] for r in rows}
+        self.assertEqual(min(dates), "2026-10-01")        # walked past the bad day
+        self.assertNotIn(bad.isoformat(), dates)
+        self.assertEqual(gold.load_state()["unreadable_days"], [bad.isoformat()])
+        self.assertTrue(gold.load_state()["backfill_complete"])
+
+    def test_network_errors_stop_without_skipping(self):
+        def fake(day, etfs):
+            if day < dt.date(2026, 11, 1):
+                raise RuntimeError("NSE archive returned HTTP 403")
+            return [{"date": day.isoformat(), "symbol": "GOLDBEES", "open": 100.0, "high": 101.0, "low": 99.0,
+                     "close": 100.0, "volume": 10.0, "value": 1000.0}]
+        gold.fetch_gold_bars = fake
+        saved_sleep = gold.time.sleep
+        gold.time.sleep = lambda s: None
+        try:
+            gold.update([], dt.date(2026, 12, 11), budget_s=60)
+        finally:
+            gold.time.sleep = saved_sleep
+        st = gold.load_state()
+        self.assertEqual(st["backfilled_to"], "2026-11-02")
+        self.assertFalse(st["backfill_complete"])
+        self.assertNotIn("unreadable_days", st)
+
     def test_zero_budget_keeps_cursor(self):
         rows, _ = gold.update([], dt.date(2026, 12, 11), budget_s=0)
         self.assertFalse(gold.load_state()["backfill_complete"])
