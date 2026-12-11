@@ -157,6 +157,17 @@ def save_state(state: dict[str, Any]) -> None:
     STATE_PATH.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+# Errors that mean the file arrived but its content is unusable. Retrying cannot fix these, so the
+# backfill records the day and moves on. Anything else (HTTP status, timeout, connection) is treated
+# as NSE being unavailable and stops the backfill for this run.
+UNREADABLE_MARKERS = ("No valid EQ-series", "Unrecognized NSE", "Series column missing", "contained no CSV",
+                      "not a ZIP", "has no header", "BadZipFile", "File is not a zip")
+
+
+def is_unreadable(exc: Exception) -> bool:
+    return any(m in str(exc) for m in UNREADABLE_MARKERS)
+
+
 def fetch_gold_bars(day: dt.date, etf_list: set[str]) -> list[dict[str, Any]] | None:
     """Gold ETF rows for one session, [] if the session had none, None for a non-trading day."""
     import archive_nse  # local import: only needed when downloading
@@ -201,6 +212,15 @@ def update(rows: list[dict[str, Any]], today: dt.date, budget_s: float) -> tuple
         except Exception as exc:
             consecutive_errors += 1
             log["errors"].append(f"{day}: {exc}")
+            if is_unreadable(exc) and consecutive_errors >= 2:
+                # Same unusable file twice: skip the day instead of stalling the backfill on it forever.
+                skipped = state.setdefault("unreadable_days", [])
+                if day.isoformat() not in skipped:
+                    skipped.append(day.isoformat())
+                consecutive_errors = 0
+                cursor = day
+                day -= dt.timedelta(days=1)
+                continue
             if consecutive_errors >= 5:
                 break  # NSE is blocking us; resume from this day next run
             time.sleep(2.0 * consecutive_errors)
@@ -215,6 +235,7 @@ def update(rows: list[dict[str, Any]], today: dt.date, budget_s: float) -> tuple
     state["backfill_complete"] = cursor <= HISTORY_START + dt.timedelta(days=7)
     save_state(state)
     log["backfilled_to"] = state["backfilled_to"]
+    log["unreadable_days"] = state.get("unreadable_days", [])
     log["errors"] = log["errors"][:20]
     return core.merge_rows(rows, new), log
 
@@ -595,6 +616,10 @@ def build(raw: list[dict[str, Any]], today: dt.date, ingest_log: dict[str, Any] 
     out.update(status=status, latest_date=latest, first_date=rows[0]["date"], sessions=len(rows), splits=splits,
                clipped_prints=len(clipped),
                last_close=r2(rows[-1]["close"]), returns={"1w": ret(5), "1m": ret(21), "3m": ret(63), "1y": ret(252)})
+    unreadable = (ingest_log or {}).get("unreadable_days", load_state().get("unreadable_days", []))
+    if unreadable:
+        warnings.append(f"{len(unreadable)} NSE bhavcopy file(s) could not be parsed and were skipped: "
+                        f"{', '.join(sorted(unreadable)[:5])}{' ...' if len(unreadable) > 5 else ''}.")
     if not (ingest_log or {}).get("backfill_complete", load_state().get("backfill_complete")):
         warnings.append(f"History back to {rows[0]['date']} so far; the backfill towards {HISTORY_START} continues on later runs. "
                         "Evidence will change as older years arrive.")
