@@ -1,23 +1,25 @@
 {
-  "started_at_utc": "2026-12-11T10:01:58+00:00",
-  "completed_at_utc": "2026-12-11T10:02:23+00:00",
+  "started_at_utc": "2026-12-11T13:42:46+00:00",
+  "completed_at_utc": "2026-12-11T13:43:17+00:00",
   "status": "ready",
   "equity_ingestion": {
     "attempted_backfill": false,
     "vwap_refreshed_dates": [],
     "downloaded_files": 0,
     "downloaded_rows": 0,
-    "failed_requests": 0,
+    "failed_requests": 1,
     "downloaded_dates": []
   },
   "benchmark_rows_received": 297,
   "benchmark_error": null,
-  "etf_exclusion_source": "NSE official ETF security list",
+  "etf_exclusion_source": "cached/curated fallback ETF list",
   "etf_symbols_excluded_from_history": 0,
   "history_rows_after_dedup": 642396,
   "screened_candidates": 22,
   "warnings": [
+    "1 NSE archive request(s) failed. Last failure: 2026-12-11: NSE archive returned HTTP 403 for 2026-12-11",
     "No new NSE CM-UDiFF archive was fetched in this run; existing stored history was retained.",
+    "Could not refresh the official NSE ETF list (HTTP Error 403: Forbidden); used 368 cached/curated ETF exclusions. Verify this list if NSE's source remains unavailable.",
     "143 symbol(s) with a close move of at least 40% are excluded until adjusted history is reviewed: AASTHA (1 move(s)), ABANSENT (1 move(s)), ABINFRA (1 move(s)), AGIIL (1 move(s)), AHCL (1 move(s)), AIIL (1 move(s)), AJMERA (1 move(s)), AKSHARCHEM (1 move(s)), ALLCARGO (1 move(s)), ANANDRATHI (1 move(s)), ANGELONE (1 move(s)), AQYLON (1 move(s)) ….",
     "Daily bhavcopy prices may be unadjusted for splits/bonuses. Corporate-action flags are conservative exclusions, not automatic adjustments.",
     "Screening is EOD-only and rule-based. Scores are not profit probabilities; no orders are sent."
