@@ -101,13 +101,16 @@ The edge holds across rebalance timing (t = 2.5–3.6 for 5, 10 and 15 sessions 
 
 ### Gold swing page
 
-`gold.html` (sidebar → **Commodities → Gold swing**) applies four swing setups to NSE gold ETFs and publishes backtest evidence next to each one. `.github/scripts/gold.py` builds it.
+`gold.html` (sidebar → **Commodities → Gold swing**) applies four long swing setups to NSE gold ETFs and four short setups meant for MCX gold futures, and publishes backtest evidence next to each one. `.github/scripts/gold.py` builds it.
 
 - **Data:** gold ETFs are EQ-series rows in the same NSE bhavcopy, but the main pipeline excludes ETFs. `gold.py` keeps its own store in `data/gold/history.csv`. Each run fetches new sessions, then spends up to `GOLD_BACKFILL_SECONDS` (900) walking back towards January 2013, so the long history builds over the first few runs. `data/gold/state.json` holds the backfill cursor.
 - **Instrument:** signals and the backtest use GOLDBEES, the oldest and most liquid gold ETF. Unit splits are detected from the close series (a ratio near 2, 5, 10 ... 100 between consecutive closes) and back-adjusted. A liquidity table lists every gold ETF by 20-session turnover.
-- **Setups:** trend pullback to EMA20, 20-session breakout, RSI(2) dip above SMA200, and SMA50 reclaim. A setup must be off for 5 sessions to fire again.
-- **Trade rules:** enter at the next open, stop 2 × ATR(14) below the signal close, target 2R, exit after 20 sessions, 0.15% round-trip cost. Stop wins if a bar touches both. One trade at a time per setup.
-- **Baseline and verdicts:** gold rose a lot over the sample, so every setup is compared with entering after any session under the same exits. "Edge supported" needs at least 30 trades, a positive mean R with t ≥ 2, a mean above the baseline, and positive results in both halves of the sample.
+- **Bad prints:** GOLDBEES prints include freak opens and wicks 10-25% from the close. Before indicators and the backtest, open, high and low are clipped to within 4% beyond the previous and current close (about 4% of bars, mostly 2021-22). The page reports how many bars were clipped.
+- **Long setups:** trend pullback to EMA20, 20-session breakout, RSI(2) dip above SMA200, and SMA50 reclaim.
+- **Short setups:** the mirror images: rally to EMA20 in a downtrend, 20-session breakdown, RSI(2) spike below SMA200, and SMA50 loss. A gold ETF can't be held short overnight in the cash market, so these are for MCX gold futures; GOLDBEES is the price proxy. The page sizes them per MCX lot (Petal 1 g, Guinea 8 g, Mini 100 g, Gold 1 kg) from an MCX price you enter. Expect few short trades: they need gold below its SMA200.
+- A setup must be off for 5 sessions to fire again.
+- **Trade rules:** enter at the next open, stop 2 × ATR(14) beyond the signal close, target 2R, exit after 20 sessions. Round-trip cost 0.15% long and 0.20% short (rough allowance for futures rolls). Stop wins if a bar touches both. One trade at a time per setup.
+- **Baseline and verdicts:** gold rose a lot over the sample, so every setup is compared with entering on the same side after any session under the same exits. "Edge supported" needs at least 30 trades, a positive mean R with t ≥ 2, a mean above the baseline, and positive results in both halves of the sample.
 - **Freshness:** active signals are hidden when the latest bar is more than 4 days old or fewer than 250 sessions are stored.
 
 The workflow step is non-blocking. `python .github/scripts/gold.py build` rebuilds `data/gold/gold.json` from stored history without downloading.

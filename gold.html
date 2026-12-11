@@ -35,6 +35,11 @@
     .g-section{margin-bottom:30px}
     .g-notes{padding:16px 18px;color:#aab7cc;font-size:12px;line-height:1.6}
     .g-notes li{margin-bottom:6px}
+    .side-long{color:#85e6c4;background:#163e35}.side-short{color:#ffb3bc;background:#4a1f2a}
+    .g-lots{width:100%;border-collapse:collapse;white-space:normal;table-layout:fixed}
+    .g-lots td,.g-lots th{padding:6px 4px;border-bottom:1px solid #213049;font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
+    .g-lots th{font-size:8px;letter-spacing:.06em}
+    .g-card .g-row .metric-tag{white-space:normal;text-align:right}
     @media (max-width:700px){.g-kv{grid-template-columns:repeat(2,minmax(0,1fr))}.g-chart svg{height:260px}}
   </style>
 </head>
@@ -68,7 +73,7 @@
           <div>
             <div class="eyebrow">GOLDBEES · END OF DAY <span id="gAsOf"></span></div>
             <h1>Gold swing setups<span class="heading-period">.</span></h1>
-            <p class="subheading">Four rule-based swing setups on NSE's most liquid gold ETF, each with its own backtest since 2013. Signals are research, not advice.</p>
+            <p class="subheading">Four long setups for NSE gold ETFs and four short setups for MCX gold futures, each with its own backtest since 2013. Signals are research, not advice.</p>
           </div>
         </div>
 
@@ -77,13 +82,21 @@
         <div class="metric-grid" id="gMetrics"></div>
 
         <div class="section-row">
-          <div><h2>Setups today</h2><p>Checked at the latest close. An active setup means: enter at the next session's open.</p></div>
+          <div><h2>Long setups · gold ETF</h2><p>Checked at the latest close. An active setup means: buy at the next session's open.</p></div>
           <div class="g-settings" id="gSettings">
             <label>CAPITAL (₹)<input id="gCapital" type="number" min="1000" step="1000"></label>
             <label>RISK / TRADE (%)<input id="gRisk" type="number" min="0.05" max="5" step="0.05"></label>
           </div>
         </div>
-        <div class="g-cards" id="gCards"></div>
+        <div class="g-cards" id="gCardsLong"></div>
+
+        <div class="section-row">
+          <div><h2>Short setups · MCX gold futures</h2><p>A gold ETF can't be held short overnight, so short signals are for MCX gold futures. Prices come from GOLDBEES; apply the stop and target as percentages to your futures fill.</p></div>
+          <div class="g-settings">
+            <label>MCX GOLD PRICE (₹ / 10 G)<input id="gMcx" type="number" min="1000" step="10" placeholder="enter to size lots"></label>
+          </div>
+        </div>
+        <div class="g-cards" id="gCardsShort"></div>
 
         <div class="section-row"><div><h2>Price and signals</h2><p>Last 260 sessions, split-adjusted. Markers show where each setup fired.</p></div></div>
         <div class="panel g-section">
@@ -93,7 +106,7 @@
 
         <div class="section-row"><div><h2>Backtest evidence</h2><p id="gEvidenceSub">Every signal replayed with the same entry, stop, target and time exit, after costs.</p></div></div>
         <div class="panel g-section">
-          <div class="table-wrap"><table><thead><tr><th>SETUP</th><th>TRADES</th><th>WIN %</th><th>MEAN R</th><th>MEDIAN R</th><th>T-STAT</th><th>PROFIT FACTOR</th><th>MAX DD (R)</th><th>AVG HOLD</th><th>1ST / 2ND HALF</th><th>VERDICT</th></tr></thead><tbody id="gEvidence"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>SETUP</th><th>SIDE</th><th>TRADES</th><th>WIN %</th><th>MEAN R</th><th>MEDIAN R</th><th>T-STAT</th><th>PROFIT FACTOR</th><th>MAX DD (R)</th><th>AVG HOLD</th><th>1ST / 2ND HALF</th><th>VERDICT</th></tr></thead><tbody id="gEvidence"></tbody></table></div>
         </div>
 
         <div class="section-row"><div><h2>By year</h2><p>Mean R per trade (trade count). Edges that live in one year are not edges.</p></div></div>

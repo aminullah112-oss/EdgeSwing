@@ -54,6 +54,31 @@ class SplitTests(unittest.TestCase):
         self.assertEqual(splits, [])
 
 
+class CleanPrintTests(unittest.TestCase):
+    def bar(self, d, o, h, l, c):
+        return {"date": d, "symbol": "GOLDBEES", "open": o, "high": h, "low": l, "close": c, "volume": 1.0}
+
+    def test_freak_open_and_wicks_are_clipped(self):
+        bars = [self.bar("2022-04-28", 44.3, 44.5, 44.0, 44.33),
+                self.bar("2022-04-29", 52.45, 52.45, 38.6, 44.79)]
+        out, changed = gold.clean_prints(bars)
+        self.assertEqual(changed, ["2022-04-29"])
+        b = out[1]
+        self.assertAlmostEqual(b["open"], 44.79 * 1.04)
+        self.assertAlmostEqual(b["high"], 44.79 * 1.04)
+        self.assertAlmostEqual(b["low"], 44.33 * 0.96)
+        self.assertEqual(b["close"], 44.79)
+        self.assertLessEqual(b["low"], min(b["open"], b["close"]))
+        self.assertGreaterEqual(b["high"], max(b["open"], b["close"]))
+
+    def test_genuine_moves_untouched(self):
+        bars = [self.bar("2026-01-29", 140, 141, 139, 140.5),
+                self.bar("2026-01-30", 138.7, 142.8, 127.1, 131.12)]  # a real 7% down day
+        out, changed = gold.clean_prints(bars)
+        self.assertEqual(changed, [])
+        self.assertEqual(out, bars)
+
+
 class IndicatorTests(unittest.TestCase):
     def test_sma_ema_rsi(self):
         v = [float(x) for x in range(1, 31)]
@@ -117,6 +142,52 @@ class TradeTests(unittest.TestCase):
             self.assertGreaterEqual(b["signal_i"], a["exit_i"])
 
 
+class ShortTradeTests(unittest.TestCase):
+    rows = TradeTests.rows
+
+    def test_short_target_hit(self):
+        rows = self.rows([(100, 100, 100, 100), (100, 100.5, 99, 99.5), (99.5, 100, 95.5, 96)])
+        t = gold.simulate(rows, 0, "short")
+        self.assertEqual(t["stop"], 102.0)
+        self.assertEqual(t["target"], 96.0)
+        self.assertEqual(t["reason"], "target")
+        self.assertAlmostEqual(t["r"], 2.0 - 0.0020 * 100 / 2, places=6)
+        self.assertGreater(t["ret_pct"], 0)
+
+    def test_short_stop_wins_when_both_touched(self):
+        rows = self.rows([(100, 100, 100, 100), (100, 103, 95, 99)] + [(99,) * 4] * 25)
+        t = gold.simulate(rows, 0, "short")
+        self.assertEqual(t["reason"], "stop")
+        self.assertEqual(t["exit"], 102.0)
+        self.assertLess(t["r"], -1)
+
+    def test_short_gap_above_stop_fills_at_open(self):
+        rows = self.rows([(100, 100, 100, 100), (100, 100.5, 99.5, 100), (104, 105, 103.5, 104)] + [(104,) * 4] * 25)
+        t = gold.simulate(rows, 0, "short")
+        self.assertEqual(t["exit"], 104)
+
+    def test_short_gap_through_stop_before_entry_is_skipped(self):
+        rows = self.rows([(100, 100, 100, 100), (103, 104, 102.5, 103)])
+        self.assertIsNone(gold.simulate(rows, 0, "short"))
+
+    def test_short_time_exit_sign(self):
+        rows = self.rows([(100, 100, 100, 100)] + [(100, 100.5, 99.5, 99)] * 25)
+        t = gold.simulate(rows, 0, "short")
+        self.assertEqual(t["reason"], "time")
+        self.assertAlmostEqual(t["r"], (100 - 99) / 2 - 0.002 * 100 / 2, places=6)
+
+
+class ShortSignalTests(unittest.TestCase):
+    def test_short_setups_fire_in_a_falling_market_only(self):
+        down = gold.indicators(make_bars(700, drift=-0.002, seed=4))
+        up = gold.indicators(make_bars(700, drift=0.002, seed=4))
+        short_ids = [s["id"] for s in gold.SETUPS if s["side"] == "short"]
+        self.assertEqual(len(short_ids), 4)
+        self.assertGreater(sum(len(gold.signal_days(i, down)) for i in short_ids), 10)
+        for i in ("breakdown_20", "rsi2_spike", "sma50_loss", "trend_rally_short"):
+            self.assertEqual(gold.signal_days(i, up), [], i)
+
+
 class BuildTests(unittest.TestCase):
     def test_build_ready_and_json_safe(self):
         bars = make_bars(900, split_at=400)
@@ -126,12 +197,15 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(out["status"], "ready")
         self.assertEqual(len(out["splits"]), 1)
         self.assertEqual(len(out["setups"]), len(gold.SETUPS))
+        self.assertEqual(set(out["baselines"]), {"long", "short"})
+        self.assertEqual(out["baseline"], out["baselines"]["long"])
         self.assertEqual(len(out["chart"]), gold.CHART_SESSIONS)
         self.assertEqual({e["symbol"] for e in out["etfs"]}, {"GOLDBEES", "GOLDIETF"})
         for s in out["setups"]:
             self.assertIn(s["verdict"], {"supported", "weak", "no_edge", "negative", "insufficient"})
             if s["active"]:
-                self.assertLess(s["plan"]["stop"], s["plan"]["reference_close"])
+                below = s["plan"]["stop"] < s["plan"]["reference_close"]
+                self.assertEqual(below, s["side"] == "long")
         json.dumps(out, allow_nan=False)
 
     def test_stale_suppresses_signals(self):
@@ -154,6 +228,7 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual(gold.verdict({**good, "t_stat": 1.0}, base)[0], "weak")
         self.assertEqual(gold.verdict({**good, "mean_r": 0.03}, base)[0], "no_edge")
         self.assertEqual(gold.verdict({**good, "mean_r": -0.1}, base)[0], "negative")
+        self.assertIn("gold fell", gold.verdict({**good, "mean_r": 0.03}, base, "short")[1])
 
 
 class UpdateTests(unittest.TestCase):
