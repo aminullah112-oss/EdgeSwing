@@ -11,6 +11,10 @@ pipeline drops every ETF from data/history.csv, so this script keeps its own sma
 Signals and the backtest run on GOLDBEES (Nippon India ETF Gold BeES), the oldest and most
 liquid gold ETF. Its 1:100 unit split is detected from the price series and back-adjusted.
 
+Short setups mirror the long ones. A gold ETF cannot be held short overnight in the cash
+market, so short signals are meant for MCX gold futures; GOLDBEES serves as the price proxy
+(both track the domestic gold price) and the short side carries a higher cost assumption.
+
 Each run:
   1. downloads bhavcopies for sessions after the latest stored date (normally one file);
   2. spends up to GOLD_BACKFILL_SECONDS (default 900) walking backwards towards 2013-01-01,
@@ -58,16 +62,21 @@ NOT_GOLD_ETFS = {"GOLDBND"}  # name contains GOLD but is not a physical-gold ETF
 # as a typical stock per day, so the max hold is 20 sessions instead of the scanner's 10.
 RULES = {
     "entry": "next session open after the signal close",
-    "stop_atr": 2.0,          # stop = signal close - 2 x ATR(14)
-    "target_r": 2.0,          # target = entry + 2R
+    "stop_atr": 2.0,          # stop = signal close -/+ 2 x ATR(14) for long/short
+    "target_r": 2.0,          # target = entry +/- 2R
     "max_hold": 20,           # sessions, exit at that session's close
-    "cost_pct": 0.15,         # round trip: brokerage, exchange fees, GST and slippage
+    "cost_pct": 0.15,         # long round trip (ETF): brokerage, exchange fees, GST and slippage
+    "cost_pct_short": 0.20,   # short round trip (MCX futures): adds a possible contract roll and basis noise
     "cooldown": 5,            # a setup must be absent for 5 sessions to fire again
 }
 MIN_SESSIONS_READY = 250
 MAX_STALE_DAYS = 4
 CHART_SESSIONS = 260
 COMMON_SPLITS = (2, 4, 5, 10, 20, 25, 50, 100)
+# Bad-print band: open/high/low more than this far beyond both the previous and the current close
+# are clipped. Gold ETF prints include freak trades 10-25% away from the close (thin pre-open
+# auction, fat-finger orders) that no one could have traded size at.
+PRINT_BAND = 0.04
 
 SETUPS = [
     {"id": "trend_pullback", "name": "Trend pullback to EMA20",
@@ -82,7 +91,22 @@ SETUPS = [
     {"id": "golden_reclaim", "name": "SMA50 reclaim",
      "rule": "Close crosses back above SMA50 while SMA50 > SMA200.",
      "idea": "Re-entry after a correction that broke the medium trend but not the long one."},
+    # Short side: mirror images of the four long setups. Trade via MCX gold futures.
+    {"id": "trend_rally_short", "side": "short", "name": "Downtrend rally to EMA20",
+     "rule": "Close < SMA50 < SMA200, the day's high touched EMA20 (within 0.3%) and the close stayed below it, RSI(14) 40-60.",
+     "idea": "Sell a bounce inside an established downtrend."},
+    {"id": "breakdown_20", "side": "short", "name": "20-session breakdown",
+     "rule": "Close below the prior 20-session low, close < SMA200, first close below that low in 5 sessions.",
+     "idea": "Donchian-style trend entry on the short side."},
+    {"id": "rsi2_spike", "side": "short", "name": "RSI(2) spike in downtrend",
+     "rule": "RSI(2) above 90 while the close is below SMA200.",
+     "idea": "Short-term mean reversion: sell a 2-3 day rally when the long trend is down."},
+    {"id": "sma50_loss", "side": "short", "name": "SMA50 loss",
+     "rule": "Close crosses back below SMA50 while SMA50 < SMA200.",
+     "idea": "Re-entry short after a rally that broke the medium downtrend but not the long one."},
 ]
+for _s in SETUPS:
+    _s.setdefault("side", "long")
 
 
 # ----------------------------------------------------------------------------- storage
@@ -218,6 +242,23 @@ def split_adjust(bars: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list
     return out, splits
 
 
+def clean_prints(bars: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Clip open/high/low to [lo, hi] = min/max(previous close, close) widened by PRINT_BAND.
+    Closes are kept. Returns the cleaned bars and the dates that were changed."""
+    out, changed = [], []
+    for i, b in enumerate(bars):
+        prev = bars[i - 1]["close"] if i else b["close"]
+        lo = min(prev, b["close"]) * (1 - PRINT_BAND)
+        hi = max(prev, b["close"]) * (1 + PRINT_BAND)
+        o = min(max(b["open"], lo), hi)
+        h = min(max(b["high"], o, b["close"]), hi)
+        l = max(min(b["low"], o, b["close"]), lo)
+        if (o, h, l) != (b["open"], b["high"], b["low"]):
+            changed.append(b["date"])
+        out.append({**b, "open": o, "high": h, "low": l})
+    return out, changed
+
+
 def sma(values: list[float], n: int) -> list[float | None]:
     out: list[float | None] = [None] * len(values)
     s = 0.0
@@ -274,13 +315,14 @@ def indicators(bars: list[dict[str, Any]]) -> list[dict[str, Any]]:
         out.append({**b, "sma20": s20[i], "sma50": s50[i], "sma200": s200[i], "ema20": e20[i],
                     "rsi14": r14[i], "rsi2": r2[i], "atr": atr[i],
                     "hi20": max(p["high"] for p in prior) if len(prior) == 20 else None,
+                    "lo20": min(p["low"] for p in prior) if len(prior) == 20 else None,
                     "sma200_up": s200[i] is not None and i >= 20 and s200[i - 20] is not None and s200[i] > s200[i - 20]})
     return out
 
 
 def raw_signal(setup: str, rows: list[dict[str, Any]], i: int) -> bool:
     r = rows[i]
-    if None in (r["sma50"], r["sma200"], r["ema20"], r["rsi14"], r["rsi2"], r["atr"], r["hi20"]) or i == 0:
+    if None in (r["sma50"], r["sma200"], r["ema20"], r["rsi14"], r["rsi2"], r["atr"], r["hi20"], r["lo20"]) or i == 0:
         return False
     p = rows[i - 1]
     c = r["close"]
@@ -293,6 +335,15 @@ def raw_signal(setup: str, rows: list[dict[str, Any]], i: int) -> bool:
         return r["rsi2"] < 10 and c > r["sma200"]
     if setup == "golden_reclaim":
         return p["sma50"] is not None and p["close"] <= p["sma50"] and c > r["sma50"] and r["sma50"] > r["sma200"]
+    if setup == "trend_rally_short":
+        return (c < r["sma50"] < r["sma200"] and r["high"] >= r["ema20"] * 0.997 and c < r["ema20"]
+                and 40 <= r["rsi14"] <= 60)
+    if setup == "breakdown_20":
+        return c < r["lo20"] and c < r["sma200"]
+    if setup == "rsi2_spike":
+        return r["rsi2"] > 90 and c < r["sma200"]
+    if setup == "sma50_loss":
+        return p["sma50"] is not None and p["close"] >= p["sma50"] and c < r["sma50"] and r["sma50"] < r["sma200"]
     raise ValueError(setup)
 
 
@@ -305,44 +356,54 @@ def signal_days(setup: str, rows: list[dict[str, Any]]) -> list[int]:
 
 # ----------------------------------------------------------------------------- backtest
 
-def simulate(rows: list[dict[str, Any]], i: int) -> dict[str, Any] | None:
-    """One trade from a signal at the close of rows[i]. None if it cannot be taken."""
+def cost_pct(side: str) -> float:
+    return RULES["cost_pct_short"] if side == "short" else RULES["cost_pct"]
+
+
+def simulate(rows: list[dict[str, Any]], i: int, side: str = "long") -> dict[str, Any] | None:
+    """One trade from a signal at the close of rows[i]. None if it cannot be taken.
+    A short is the mirror image: stop above, target below, profit when price falls."""
     if i + 1 >= len(rows) or not rows[i]["atr"]:
         return None
-    stop = rows[i]["close"] - RULES["stop_atr"] * rows[i]["atr"]
+    d = -1 if side == "short" else 1
+    stop = rows[i]["close"] - d * RULES["stop_atr"] * rows[i]["atr"]
     entry = rows[i + 1]["open"]
-    if entry <= stop:
+    if d * (entry - stop) <= 0:
         return None  # gapped through the stop before entry: no trade
-    risk = entry - stop
-    target = entry + RULES["target_r"] * risk
+    risk = abs(entry - stop)
+    target = entry + d * RULES["target_r"] * risk
     last = min(len(rows) - 1, i + RULES["max_hold"])
     exit_px, exit_i, reason = None, None, None
     for j in range(i + 1, last + 1):
         b = rows[j]
-        if b["low"] <= stop:  # stop first if both touched: daily bars cannot tell the order
-            exit_px, exit_i, reason = min(b["open"], stop), j, "stop"
+        adverse, favourable = (b["low"], b["high"]) if d == 1 else (b["high"], b["low"])
+        if d * (adverse - stop) <= 0:  # stop first if both touched: daily bars cannot tell the order
+            exit_px = min(b["open"], stop) if d == 1 else max(b["open"], stop)  # a gap through fills at the open
+            exit_i, reason = j, "stop"
             break
-        if b["high"] >= target:
-            exit_px, exit_i, reason = max(b["open"], target), j, "target"  # a gap up fills at the open
+        if d * (favourable - target) >= 0:
+            exit_px = max(b["open"], target) if d == 1 else min(b["open"], target)
+            exit_i, reason = j, "target"
             break
     if exit_px is None:
         if last < i + RULES["max_hold"]:
-            return {"open": True, "signal_i": i, "entry": entry, "stop": stop, "target": target}
+            return {"open": True, "signal_i": i, "entry": entry, "stop": stop, "target": target, "side": side}
         exit_px, exit_i, reason = rows[last]["close"], last, "time"
-    cost_r = RULES["cost_pct"] / 100 * entry / risk
+    cost = cost_pct(side)
     return {"signal_i": i, "entry_i": i + 1, "exit_i": exit_i, "entry": entry, "stop": stop, "target": target,
-            "exit": exit_px, "reason": reason, "r": (exit_px - entry) / risk - cost_r,
-            "ret_pct": (exit_px / entry - 1) * 100 - RULES["cost_pct"], "hold": exit_i - i}
+            "exit": exit_px, "reason": reason, "side": side,
+            "r": d * (exit_px - entry) / risk - cost / 100 * entry / risk,
+            "ret_pct": d * (exit_px / entry - 1) * 100 - cost, "hold": exit_i - i}
 
 
-def run_trades(rows: list[dict[str, Any]], signals: list[int]) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
+def run_trades(rows: list[dict[str, Any]], signals: list[int], side: str = "long") -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
     """Sequential, non-overlapping trades: a new signal is ignored while a trade is open, so
     every trade is an independent capital commitment and the t-statistic is not inflated."""
     trades, busy_until, open_trade = [], -1, None
     for i in signals:
         if i <= busy_until:
             continue
-        t = simulate(rows, i)
+        t = simulate(rows, i, side)
         if t is None:
             continue
         if t.get("open"):
@@ -383,7 +444,7 @@ def stats(trades: list[dict[str, Any]], rows: list[dict[str, Any]]) -> dict[str,
     }
 
 
-def verdict(s: dict[str, Any], baseline: dict[str, Any]) -> tuple[str, str]:
+def verdict(s: dict[str, Any], baseline: dict[str, Any], side: str = "long") -> tuple[str, str]:
     n = s.get("n", 0)
     if n < 30:
         return "insufficient", f"Only {n} trades; at least 30 are needed before reading anything into the result."
@@ -395,7 +456,8 @@ def verdict(s: dict[str, Any], baseline: dict[str, Any]) -> tuple[str, str]:
     if s["mean_r"] > 0 and s["mean_r"] > base:
         return "weak", "Positive and above the baseline, but not statistically convincing or not stable across both halves."
     if s["mean_r"] > 0:
-        return "no_edge", "Positive only because gold rose: it does not beat entering on any session with the same exits."
+        why = "gold rose" if side == "long" else "gold fell"
+        return "no_edge", f"Positive only because {why}: it does not beat entering {side} on any session with the same exits."
     return "negative", "Loses money after costs under these trade rules."
 
 
@@ -405,11 +467,12 @@ def r2(x: Any, d: int = 2) -> Any:
     return None if x is None else round(x, d)
 
 
-def plan_for(rows: list[dict[str, Any]], i: int) -> dict[str, Any]:
+def plan_for(rows: list[dict[str, Any]], i: int, side: str = "long") -> dict[str, Any]:
     r = rows[i]
-    stop = r["close"] - RULES["stop_atr"] * r["atr"]
-    risk = r["close"] - stop
-    return {"reference_close": r2(r["close"]), "stop": r2(stop), "target": r2(r["close"] + RULES["target_r"] * risk),
+    d = -1 if side == "short" else 1
+    risk = RULES["stop_atr"] * r["atr"]
+    return {"side": side, "reference_close": r2(r["close"]), "stop": r2(r["close"] - d * risk),
+            "target": r2(r["close"] + d * RULES["target_r"] * risk),
             "risk_per_unit": r2(risk), "risk_pct": r2(risk / r["close"] * 100),
             "note": "Entry is the next session's open; recompute stop distance from the actual fill."}
 
@@ -422,6 +485,7 @@ def watch_notes(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "trend": trend,
         "above_sma200": r["close"] > r["sma200"],
         "pct_to_hi20": r2((r["hi20"] / r["close"] - 1) * 100),
+        "pct_to_lo20": r2((1 - r["lo20"] / r["close"]) * 100),
         "pct_from_ema20": r2((r["close"] / r["ema20"] - 1) * 100),
         "pct_from_sma50": r2((r["close"] / r["sma50"] - 1) * 100),
         "pct_from_sma200": r2((r["close"] / r["sma200"] - 1) * 100),
@@ -466,6 +530,7 @@ def build(raw: list[dict[str, Any]], today: dt.date, ingest_log: dict[str, Any] 
         warnings.append(f"Only {len(primary_raw)} {PRIMARY} sessions stored; the backfill adds history on each run.")
         return out
     adj, splits = split_adjust(primary_raw)
+    adj, clipped = clean_prints(adj)
     rows = indicators(adj)
     latest = rows[-1]["date"]
     age = (today - dt.date.fromisoformat(latest)).days
@@ -475,22 +540,29 @@ def build(raw: list[dict[str, Any]], today: dt.date, ingest_log: dict[str, Any] 
         warnings.append(f"Latest {PRIMARY} bar is {latest}, {age} days old. Active signals are suppressed.")
     if status == "insufficient_history":
         warnings.append(f"{len(rows)} sessions stored; {MIN_SESSIONS_READY} are needed for SMA200-based setups.")
+    if clipped:
+        warnings.append(f"{len(clipped)} {PRIMARY} bar(s) had an open, high or low more than {PRINT_BAND:.0%} beyond both the "
+                        f"previous and the current close (freak prints, e.g. {', '.join(clipped[-3:])}); those values were "
+                        "clipped to that band before indicators and the backtest.")
     for s in splits:
         warnings.append(f"{PRIMARY} 1:{s['factor']} unit split detected on {s['date']} "
                         f"({s['close_before']:.2f} -> {s['close_after']:.2f}); earlier prices divided by {s['factor']}.")
 
-    # Baseline: same exits, entering after every session close (sequentially, when flat).
+    # Baselines: same exits, entering after every session close (sequentially, when flat), per side.
     eligible = [i for i in range(len(rows)) if rows[i]["atr"] and rows[i]["sma200"]]
-    base_trades, _ = run_trades(rows, eligible)
-    baseline = stats(base_trades, rows)
-    out["baseline"] = {k: r2(v, 3) if isinstance(v, float) else v for k, v in baseline.items() if k != "by_year"}
+    baselines = {side: stats(run_trades(rows, eligible, side)[0], rows) for side in ("long", "short")}
+    out["baselines"] = {side: {k: r2(v, 3) if isinstance(v, float) else v for k, v in b.items() if k != "by_year"}
+                        for side, b in baselines.items()}
+    out["baseline"] = out["baselines"]["long"]
 
     last_i = len(rows) - 1
     for spec in SETUPS:
+        side = spec["side"]
+        d = -1 if side == "short" else 1
         sigs = signal_days(spec["id"], rows)
-        trades, open_trade = run_trades(rows, sigs)
+        trades, open_trade = run_trades(rows, sigs, side)
         st = stats(trades, rows)
-        v, why = verdict(st, baseline)
+        v, why = verdict(st, baselines[side], side)
         active = status == "ready" and bool(sigs) and sigs[-1] == last_i
         recent = [{"signal_date": rows[t["signal_i"]]["date"], "entry": r2(t["entry"]), "stop": r2(t["stop"]),
                    "target": r2(t["target"]), "exit_date": rows[t["exit_i"]]["date"], "exit": r2(t["exit"]),
@@ -499,12 +571,12 @@ def build(raw: list[dict[str, Any]], today: dt.date, ingest_log: dict[str, Any] 
         if open_trade:
             j = open_trade["signal_i"]
             cur = rows[-1]["close"]
-            risk = open_trade["entry"] - open_trade["stop"]
+            risk = abs(open_trade["entry"] - open_trade["stop"])
             open_info = {"signal_date": rows[j]["date"], "entry": r2(open_trade["entry"]), "stop": r2(open_trade["stop"]),
                          "target": r2(open_trade["target"]), "sessions_held": last_i - j,
-                         "sessions_left": RULES["max_hold"] - (last_i - j), "open_r": r2((cur - open_trade["entry"]) / risk)}
+                         "sessions_left": RULES["max_hold"] - (last_i - j), "open_r": r2(d * (cur - open_trade["entry"]) / risk)}
         out["setups"].append({
-            **spec, "active": active, "plan": plan_for(rows, last_i) if active else None,
+            **spec, "active": active, "plan": plan_for(rows, last_i, side) if active else None,
             "open_trade": open_info,
             "last_signal": rows[sigs[-1]]["date"] if sigs else None, "signals_total": len(sigs),
             "stats": {k: (r2(v, 3) if isinstance(v, float) else v) for k, v in st.items() if k != "by_year"},
@@ -521,6 +593,7 @@ def build(raw: list[dict[str, Any]], today: dt.date, ingest_log: dict[str, Any] 
     def ret(n: int) -> float | None:
         return r2((closes[-1] / closes[-1 - n] - 1) * 100) if len(closes) > n else None
     out.update(status=status, latest_date=latest, first_date=rows[0]["date"], sessions=len(rows), splits=splits,
+               clipped_prints=len(clipped),
                last_close=r2(rows[-1]["close"]), returns={"1w": ret(5), "1m": ret(21), "3m": ret(63), "1y": ret(252)})
     if not (ingest_log or {}).get("backfill_complete", load_state().get("backfill_complete")):
         warnings.append(f"History back to {rows[0]['date']} so far; the backfill towards {HISTORY_START} continues on later runs. "
