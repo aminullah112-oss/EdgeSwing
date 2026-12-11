@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="EDGE NSE gold swing research: end-of-day setups on NSE gold ETFs with backtest evidence, trade plans and position sizing.">
+  <title>Gold swing setups — EDGE NSE</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .gold-mark{background:linear-gradient(145deg,#ffd77a,#d49a2a);color:#2a1a02;box-shadow:0 6px 25px #d49a2a2b}
+    .g-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:30px}
+    .g-card{padding:16px 18px;display:grid;gap:10px;align-content:start}
+    .g-card.is-active{border-color:#7a6224;box-shadow:inset 3px 0 var(--amber)}
+    .g-card h3{margin:0;font-size:14px;letter-spacing:-.02em}
+    .g-card p{margin:0;color:var(--muted);font-size:11px}
+    .g-row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .g-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .g-kv div{background:#0d1627;border:1px solid #213049;border-radius:9px;padding:8px 10px}
+    .g-kv span{display:block;font-size:8px;letter-spacing:.12em;color:#73839d;font-weight:800}
+    .g-kv strong{font-size:13px}
+    .v-supported{color:#85e6c4;background:#163e35}
+    .v-weak{color:#ffd091;background:#493520}
+    .v-no_edge,.v-insufficient{color:#a2b0c6;background:#222e43}
+    .v-negative{color:#ffb3bc;background:#4a1f2a}
+    .pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--muted2)}
+    .g-chart{padding:8px 12px 12px}
+    .g-chart svg{width:100%;height:340px;display:block}
+    .g-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--muted);padding:0 18px 14px}
+    .g-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+    .g-settings{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+    .g-settings label{display:grid;gap:4px;font-size:9px;letter-spacing:.1em;color:#73839d;font-weight:800}
+    .g-settings input{width:130px;background:#0d1627;border:1px solid #2b3a54;border-radius:8px;color:var(--text);padding:8px 10px}
+    .g-section{margin-bottom:30px}
+    .g-notes{padding:16px 18px;color:#aab7cc;font-size:12px;line-height:1.6}
+    .g-notes li{margin-bottom:6px}
+    @media (max-width:700px){.g-kv{grid-template-columns:repeat(2,minmax(0,1fr))}.g-chart svg{height:260px}}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./" aria-label="EDGE NSE home">
+        <span class="brand-mark">E<span>+</span></span>
+        <span class="brand-copy"><strong>EDGE <em>NSE</em></strong><small>RESEARCH TERMINAL</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link" href="./"><span class="nav-icon">←</span> Equity terminal</a>
+        <span class="nav-item active"><span class="nav-icon" style="color:var(--amber)">◆</span> Gold swing</span>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mode-card"><span class="mode-dot"></span><div><strong>Research mode</strong><small>No live orders enabled</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark gold-mark">◆</span><strong>GOLD SWING</strong></div>
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Gold swing</strong></div>
+        <div class="topbar-right"><span class="market-pill"><i></i> NSE GOLD ETF · EOD</span></div>
+      </header>
+
+      <div class="content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">GOLDBEES · END OF DAY <span id="gAsOf"></span></div>
+            <h1>Gold swing setups<span class="heading-period">.</span></h1>
+            <p class="subheading">Four rule-based swing setups on NSE's most liquid gold ETF, each with its own backtest since 2013. Signals are research, not advice.</p>
+          </div>
+        </div>
+
+        <div id="gNotices"></div>
+
+        <div class="metric-grid" id="gMetrics"></div>
+
+        <div class="section-row">
+          <div><h2>Setups today</h2><p>Checked at the latest close. An active setup means: enter at the next session's open.</p></div>
+          <div class="g-settings" id="gSettings">
+            <label>CAPITAL (₹)<input id="gCapital" type="number" min="1000" step="1000"></label>
+            <label>RISK / TRADE (%)<input id="gRisk" type="number" min="0.05" max="5" step="0.05"></label>
+          </div>
+        </div>
+        <div class="g-cards" id="gCards"></div>
+
+        <div class="section-row"><div><h2>Price and signals</h2><p>Last 260 sessions, split-adjusted. Markers show where each setup fired.</p></div></div>
+        <div class="panel g-section">
+          <div class="g-chart" id="gChart"></div>
+          <div class="g-legend" id="gLegend"></div>
+        </div>
+
+        <div class="section-row"><div><h2>Backtest evidence</h2><p id="gEvidenceSub">Every signal replayed with the same entry, stop, target and time exit, after costs.</p></div></div>
+        <div class="panel g-section">
+          <div class="table-wrap"><table><thead><tr><th>SETUP</th><th>TRADES</th><th>WIN %</th><th>MEAN R</th><th>MEDIAN R</th><th>T-STAT</th><th>PROFIT FACTOR</th><th>MAX DD (R)</th><th>AVG HOLD</th><th>1ST / 2ND HALF</th><th>VERDICT</th></tr></thead><tbody id="gEvidence"></tbody></table></div>
+        </div>
+
+        <div class="section-row"><div><h2>By year</h2><p>Mean R per trade (trade count). Edges that live in one year are not edges.</p></div></div>
+        <div class="panel g-section"><div class="table-wrap"><table><thead id="gYearHead"></thead><tbody id="gYears"></tbody></table></div></div>
+
+        <div class="section-row"><div><h2>Recent backtest trades</h2><p>The last eight completed trades for the selected setup.</p></div></div>
+        <div class="panel g-section">
+          <div class="panel-toolbar"><div class="tab-group" id="gTradeTabs"></div></div>
+          <div class="table-wrap"><table><thead><tr><th>SIGNAL</th><th>ENTRY</th><th>STOP</th><th>TARGET</th><th>EXIT DATE</th><th>EXIT</th><th>REASON</th><th>R</th></tr></thead><tbody id="gTrades"></tbody></table></div>
+        </div>
+
+        <div class="section-row"><div><h2>Which gold ETF to trade</h2><p>Every NSE gold ETF tracks the same domestic gold price. Pick on liquidity: thin ETFs cost more in spread than the setup earns.</p></div></div>
+        <div class="panel g-section">
+          <div class="table-wrap"><table><thead><tr><th>SYMBOL</th><th>CLOSE</th><th>1D %</th><th>AVG TURNOVER (₹ CR, 20D)</th><th>SESSIONS TRADED (OF 20)</th></tr></thead><tbody id="gEtfs"></tbody></table></div>
+        </div>
+
+        <div class="section-row"><div><h2>Method and limits</h2></div></div>
+        <div class="panel g-section">
+          <ul class="g-notes" id="gNotes"></ul>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="gold.js"></script>
+</body>
+</html>

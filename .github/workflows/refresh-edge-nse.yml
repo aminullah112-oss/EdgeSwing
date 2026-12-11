@@ -7,6 +7,9 @@ on:
       - 'index.html'
       - 'app.js'
       - 'markets.js'
+      - 'gold.html'
+      - 'gold.js'
+      - '.github/scripts/gold.py'
       - 'styles.css'
       - 'README.md'
       - '.github/scripts/update_nse_data.py'
@@ -76,13 +79,22 @@ jobs:
         continue-on-error: true
         run: python .github/scripts/build_market_data.py
 
+      - name: Update gold ETF history and gold swing page data
+        # Non-blocking. Each run also spends up to 15 minutes backfilling gold ETF history
+        # towards 2013, so the first few runs build the long history without a timeout.
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          GOLD_BACKFILL_SECONDS: "900"
+        run: python .github/scripts/gold.py
+
       - name: Commit latest history and scan results
         if: always() && !cancelled()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/history.csv data/latest_screen.json data/last_run.json data/etf_symbols.csv
-          for f in data/index_constituents.csv data/nse_equity_list.csv data/archive data/momentum; do if [ -e "$f" ]; then git add "$f"; fi; done
+          for f in data/index_constituents.csv data/nse_equity_list.csv data/archive data/momentum data/gold; do if [ -e "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then
             echo "No changes in history or screen output."
           else
@@ -103,11 +115,12 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/assets _site/data
-          cp index.html app.js markets.js styles.css .nojekyll _site/
+          cp index.html app.js markets.js styles.css gold.html gold.js .nojekyll _site/
           cp -R assets/. _site/assets/
           mkdir -p _site/arr-market-intelligence
           cp -R arr-market-intelligence/frontend/. _site/arr-market-intelligence/
           cp data/latest_screen.json _site/data/latest_screen.json
+          if [ -f data/gold/gold.json ]; then mkdir -p _site/data/gold && cp data/gold/gold.json _site/data/gold/gold.json; else echo "::warning::Gold page data missing; the gold page will show a notice."; fi
           if [ -f data/market/snapshot.json ]; then cp -R data/market _site/data/market; else echo "::warning::Market explorer dataset missing; explorer views will show a notice."; fi
 
       - name: Upload website artifact

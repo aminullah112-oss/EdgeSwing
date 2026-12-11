@@ -99,6 +99,19 @@ The edge holds across rebalance timing (t = 2.5–3.6 for 5, 10 and 15 sessions 
 
 **Caveats:** drawdowns of 35–45% and losing years (2016, 2018, 2025). Short-term capital gains tax (20%) applies to most gains. Dividends are excluded, and delisted holdings are assumed sold at their last price.
 
+### Gold swing page
+
+`gold.html` (sidebar → **Commodities → Gold swing**) applies four swing setups to NSE gold ETFs and publishes backtest evidence next to each one. `.github/scripts/gold.py` builds it.
+
+- **Data:** gold ETFs are EQ-series rows in the same NSE bhavcopy, but the main pipeline excludes ETFs. `gold.py` keeps its own store in `data/gold/history.csv`. Each run fetches new sessions, then spends up to `GOLD_BACKFILL_SECONDS` (900) walking back towards January 2013, so the long history builds over the first few runs. `data/gold/state.json` holds the backfill cursor.
+- **Instrument:** signals and the backtest use GOLDBEES, the oldest and most liquid gold ETF. Unit splits are detected from the close series (a ratio near 2, 5, 10 ... 100 between consecutive closes) and back-adjusted. A liquidity table lists every gold ETF by 20-session turnover.
+- **Setups:** trend pullback to EMA20, 20-session breakout, RSI(2) dip above SMA200, and SMA50 reclaim. A setup must be off for 5 sessions to fire again.
+- **Trade rules:** enter at the next open, stop 2 × ATR(14) below the signal close, target 2R, exit after 20 sessions, 0.15% round-trip cost. Stop wins if a bar touches both. One trade at a time per setup.
+- **Baseline and verdicts:** gold rose a lot over the sample, so every setup is compared with entering after any session under the same exits. "Edge supported" needs at least 30 trades, a positive mean R with t ≥ 2, a mean above the baseline, and positive results in both halves of the sample.
+- **Freshness:** active signals are hidden when the latest bar is more than 4 days old or fewer than 250 sessions are stored.
+
+The workflow step is non-blocking. `python .github/scripts/gold.py build` rebuilds `data/gold/gold.json` from stored history without downloading.
+
 ### Multi-year research archive
 
 `data/history.csv` keeps a rolling ~320 sessions for the live screen. Backtests need several market regimes, so older sessions live in write-once monthly files, `data/archive/YYYY-MM.csv.gz` (same columns, NIFTY 50 included), from January 2013.
@@ -187,6 +200,7 @@ Accepted dates include `YYYY-MM-DD`, `DD-MMM-YYYY` and unambiguous numeric day/m
 ## Files
 
 - `index.html`, `app.js`, `styles.css`: static website
+- `gold.html`, `gold.js`, `.github/scripts/gold.py`, `data/gold/`: gold swing page, its pipeline and data
 - `.github/workflows/refresh-edge-nse.yml`: scheduled and manual trigger
 - `.github/scripts/update_nse_data.py`: source ingestion, validation, indicators, screen and JSON generation
 - `data/history.csv`: normalized rolling OHLCV history with listed ETFs excluded (populated by Actions)
