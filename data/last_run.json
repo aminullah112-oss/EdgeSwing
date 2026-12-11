@@ -1,6 +1,6 @@
 {
-  "started_at_utc": "2026-12-11T09:52:59+00:00",
-  "completed_at_utc": "2026-12-11T09:53:24+00:00",
+  "started_at_utc": "2026-12-11T10:01:58+00:00",
+  "completed_at_utc": "2026-12-11T10:02:23+00:00",
   "status": "ready",
   "equity_ingestion": {
     "attempted_backfill": false,
