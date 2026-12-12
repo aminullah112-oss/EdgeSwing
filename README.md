@@ -101,7 +101,7 @@ The edge holds across rebalance timing (t = 2.5–3.6 for 5, 10 and 15 sessions 
 
 ### Gold swing page
 
-`gold.html` (sidebar → **Commodities → Gold swing**) applies four long swing setups to NSE gold ETFs and four short setups meant for MCX gold futures, and publishes backtest evidence next to each one. `.github/scripts/gold.py` builds it.
+`gold.html` (sidebar → **Gold and crypto → Gold swing**) applies four long swing setups to NSE gold ETFs and four short setups meant for MCX gold futures, and publishes backtest evidence next to each one. `.github/scripts/gold.py` builds it.
 
 - **Data:** gold ETFs are EQ-series rows in the same NSE bhavcopy, but the main pipeline excludes ETFs. `gold.py` keeps its own store in `data/gold/history.csv`. Each run fetches new sessions, then spends up to `GOLD_BACKFILL_SECONDS` (900) walking back towards January 2013, so the long history builds over the first few runs. `data/gold/state.json` holds the backfill cursor.
 - **Instrument:** signals and the backtest use GOLDBEES, the oldest and most liquid gold ETF. Unit splits are detected from the close series (a ratio near 2, 5, 10 ... 100 between consecutive closes) and back-adjusted. A liquidity table lists every gold ETF by 20-session turnover.
@@ -114,6 +114,19 @@ The edge holds across rebalance timing (t = 2.5–3.6 for 5, 10 and 15 sessions 
 - **Freshness:** active signals are hidden when the latest bar is more than 4 days old or fewer than 250 sessions are stored.
 
 The workflow step is non-blocking. `python .github/scripts/gold.py build` rebuilds `data/gold/gold.json` from stored history without downloading.
+
+### BTC swing page
+
+`btc.html` (sidebar → **Gold and crypto → BTC swing**) runs the gold page's eight setups, unchanged, on daily bitcoin candles. `.github/scripts/btc.py` builds it, and both pages share `.github/scripts/swing_engine.py` (indicators, setups, trade simulation, statistics and verdicts).
+
+- **Data:** Coinbase Exchange BTC-USD daily candles from 2015-07-20, no API key. Coinbase is US-hosted, so it works from GitHub's runners; Binance's API refuses US traffic. Kraken's public OHLC (last 720 days) is the fallback. Candles close at 00:00 UTC, and the current day's candle is never stored. History lives in `data/btc/history.csv`; each run re-downloads the last 3 stored days in case the exchange revised them.
+- **Schedule:** bitcoin trades on weekends, so the workflow also runs daily at 00:23 UTC (05:53 IST). The NSE steps run in that slot too and change nothing when there is no new NSE file.
+- **Rules:** same as gold (stop 2 × ATR(14), target 2R, 20-day hold), with 0.40% round-trip cost for an Indian exchange. Perpetual-futures funding is not modelled.
+- **Tax:** India taxes crypto (VDA) gains at 30% plus 4% cess and does not allow losses to be set off. The evidence table adds an after-tax mean R: winning trades are taxed at 31.2% and losing trades stay whole. A system that is profitable before tax can lose after it.
+- **Sizing:** position value = risk budget ÷ stop distance %, capped at 15% of capital, so no USD/INR rate is needed. Enter your exchange's rupee price to see a BTC quantity.
+- **Freshness:** active signals are hidden when the latest candle is more than 2 days old.
+
+`python .github/scripts/btc.py build` rebuilds `data/btc/btc.json` from stored history without downloading.
 
 ### Multi-year research archive
 
@@ -204,6 +217,8 @@ Accepted dates include `YYYY-MM-DD`, `DD-MMM-YYYY` and unambiguous numeric day/m
 
 - `index.html`, `app.js`, `styles.css`: static website
 - `gold.html`, `gold.js`, `.github/scripts/gold.py`, `data/gold/`: gold swing page, its pipeline and data
+- `btc.html`, `btc.js`, `.github/scripts/btc.py`, `data/btc/`: BTC swing page, its pipeline and data
+- `.github/scripts/swing_engine.py`: setups, backtest and verdicts shared by the gold and BTC pages
 - `.github/workflows/refresh-edge-nse.yml`: scheduled and manual trigger
 - `.github/scripts/update_nse_data.py`: source ingestion, validation, indicators, screen and JSON generation
 - `data/history.csv`: normalized rolling OHLCV history with listed ETFs excluded (populated by Actions)
