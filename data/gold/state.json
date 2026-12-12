@@ -1,6 +1,6 @@
 {
-  "backfill_complete": false,
-  "backfilled_to": "2014-06-11",
+  "backfill_complete": true,
+  "backfilled_to": "2013-01-01",
   "unreadable_days": [
     "2020-07-13"
   ]
