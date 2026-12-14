@@ -1,0 +1,773 @@
+{
+ "period": [
+  "2024-01-01",
+  "2026-12-11"
+ ],
+ "source": "Dukascopy BID 1-minute candles -> 5-minute bars",
+ "rules": {
+  "bar_min": 5,
+  "session_utc": [
+   7,
+   16
+  ],
+  "sweep_pips": 0.5,
+  "stop_buffer_pips": 1.0,
+  "min_stop_pips": 4.0,
+  "min_rr": 1.0,
+  "max_hold_bars": 12,
+  "min_range_bars": 10
+ },
+ "costs_pips": {
+  "EURUSD": 1.0,
+  "GBPUSD": 1.4,
+  "USDJPY": 1.1,
+  "USDCHF": 1.6,
+  "AUDUSD": 1.2,
+  "USDCAD": 1.6,
+  "NZDUSD": 1.8
+ },
+ "data": {
+  "EURUSD": {
+   "m1_bars": 0,
+   "m5_bars": 0,
+   "failed_days": 1,
+   "failed_sample": [
+    "not in cache"
+   ],
+   "first": null,
+   "last": null,
+   "seconds": 0,
+   "invalid_records": 0
+  },
+  "GBPUSD": {
+   "m1_bars": 0,
+   "m5_bars": 0,
+   "failed_days": 1,
+   "failed_sample": [
+    "not in cache"
+   ],
+   "first": null,
+   "last": null,
+   "seconds": 0,
+   "invalid_records": 0
+  },
+  "USDJPY": {
+   "m1_bars": 0,
+   "m5_bars": 0,
+   "failed_days": 1,
+   "failed_sample": [
+    "not in cache"
+   ],
+   "first": null,
+   "last": null,
+   "seconds": 0,
+   "invalid_records": 0
+  },
+  "USDCHF": {
+   "m1_bars": 0,
+   "m5_bars": 0,
+   "failed_days": 1,
+   "failed_sample": [
+    "not in cache"
+   ],
+   "first": null,
+   "last": null,
+   "seconds": 0,
+   "invalid_records": 0
+  },
+  "AUDUSD": {
+   "m1_bars": 0,
+   "m5_bars": 0,
+   "failed_days": 1,
+   "failed_sample": [
+    "not in cache"
+   ],
+   "first": null,
+   "last": null,
+   "seconds": 0,
+   "invalid_records": 0
+  },
+  "USDCAD": {
+   "m1_bars": 0,
+   "m5_bars": 0,
+   "failed_days": 1,
+   "failed_sample": [
+    "not in cache"
+   ],
+   "first": null,
+   "last": null,
+   "seconds": 0,
+   "invalid_records": 0
+  },
+  "NZDUSD": {
+   "m1_bars": 0,
+   "m5_bars": 0,
+   "failed_days": 1,
+   "failed_sample": [
+    "not in cache"
+   ],
+   "first": null,
+   "last": null,
+   "seconds": 0,
+   "invalid_records": 0
+  }
+ },
+ "variants": {
+  "Page rules": {
+   "double": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    },
+    "by_year": {},
+    "by_session": {},
+    "by_side": {},
+    "by_hour": {},
+    "cost_sensitivity": {
+     "0.5x": {
+      "n": 0
+     },
+     "1.5x": {
+      "n": 0
+     },
+     "2.0x": {
+      "n": 0
+     }
+    },
+    "trades_per_week": 0.0
+   },
+   "single": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    },
+    "by_year": {},
+    "by_session": {},
+    "by_side": {},
+    "by_hour": {},
+    "cost_sensitivity": {
+     "0.5x": {
+      "n": 0
+     },
+     "1.5x": {
+      "n": 0
+     },
+     "2.0x": {
+      "n": 0
+     }
+    },
+    "trades_per_week": 0.0
+   }
+  },
+  "Hold 24 bars (2 h)": {
+   "double": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   },
+   "single": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   }
+  },
+  "Min stop 2 pips": {
+   "double": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   },
+   "single": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   }
+  },
+  "Min stop 8 pips": {
+   "double": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   },
+   "single": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   }
+  },
+  "Sweep threshold 0": {
+   "double": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   },
+   "single": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   }
+  },
+  "All hours (00-24 UTC)": {
+   "double": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   },
+   "single": {
+    "all": {
+     "n": 0,
+     "verdict": "insufficient",
+     "verdict_reason": "0 trades; needs 30."
+    },
+    "pairs": {
+     "EURUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "GBPUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDJPY": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCHF": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "AUDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "USDCAD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     },
+     "NZDUSD": {
+      "n": 0,
+      "verdict": "insufficient",
+      "verdict_reason": "0 trades; needs 30.",
+      "skips": {}
+     }
+    }
+   }
+  }
+ }
+}
