@@ -29,12 +29,12 @@ URL = "https://datafeed.dukascopy.com/datafeed/{pair}/{y}/{m:02d}/{d:02d}/BID_ca
 POINT = {"USDJPY": 0.001}  # price scale; all other majors 0.00001
 
 
-def fetch_day(pair, day, tries=4):
+def fetch_day(pair, day, tries=3):
     url = URL.format(pair=pair, y=day.year, m=day.month - 1, d=day.day)
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (research script)"})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 raw = r.read()
             return lzma.decompress(raw) if raw else b""
         except urllib.error.HTTPError as e:
@@ -83,6 +83,119 @@ def to_m5(m1):
     return out
 
 
+FXCM_URL = "https://candledata.fxcorporate.com/m1/{pair}/{y}/{w}.csv.gz"
+
+
+def fetch_fxcm_week(pair, y, w, tries=3):
+    url = FXCM_URL.format(pair=pair, y=y, w=w)
+    err = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (research script)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                raw = r.read()
+            return gzip.decompress(raw).decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return ""
+            err = e
+        except Exception as e:  # noqa: BLE001
+            err = e
+        time.sleep(1.5 * (i + 1))
+    raise RuntimeError(f"{pair} {y}-W{w}: {err}")
+
+
+def parse_fxcm(text, start, end):
+    """FXCM m1 CSV: DateTime (MM/DD/YYYY HH:MM:SS.fff, UTC), BidOpen, BidHigh, BidLow, BidClose, AskOpen, ...
+    Returns bid bars (like Dukascopy) plus the mean bid/ask spread at each bar's close, for the report."""
+    out, spreads = [], []
+    lines = text.splitlines()
+    if not lines:
+        return out, spreads
+    head = [h.strip().lower() for h in lines[0].lstrip("\ufeff").split(",")]
+    ix = {h: i for i, h in enumerate(head)}
+    need = ("datetime", "bidopen", "bidhigh", "bidlow", "bidclose")
+    if not all(n in ix for n in need):
+        raise ValueError(f"unexpected FXCM header: {head}")
+    for ln in lines[1:]:
+        c = ln.split(",")
+        try:
+            t = dt.datetime.strptime(c[ix["datetime"]][:19], "%m/%d/%Y %H:%M:%S")
+            b = {"t": t, "o": float(c[ix["bidopen"]]), "h": float(c[ix["bidhigh"]]), "l": float(c[ix["bidlow"]]), "c": float(c[ix["bidclose"]])}
+        except (ValueError, IndexError):
+            continue
+        if not (start <= t.date() <= end):
+            continue
+        STATS["records"] += 1
+        if b["l"] <= min(b["o"], b["c"]) and b["h"] >= max(b["o"], b["c"]) and b["l"] > 0:
+            out.append(b)
+            if "askclose" in ix:
+                try:
+                    spreads.append(float(c[ix["askclose"]]) - b["c"])
+                except ValueError:
+                    pass
+        else:
+            STATS["invalid"] += 1
+    return out, spreads
+
+
+def download_fxcm(pair, start, end, workers=4):
+    weeks = [(y, w) for y in range(start.year, end.year + 1) for w in range(1, 54)]
+    texts, failed = {}, []
+    t0 = time.time()
+    with cf.ThreadPoolExecutor(workers) as ex:
+        futs = {ex.submit(fetch_fxcm_week, pair, y, w): (y, w) for y, w in weeks}
+        for k, f in enumerate(cf.as_completed(futs), 1):
+            try:
+                texts[futs[f]] = f.result()
+            except Exception as e:  # noqa: BLE001
+                failed.append(str(e)[:120])
+            if k % 40 == 0:
+                print(f"  {pair}: {k}/{len(weeks)} weeks, {len(failed)} failed, {time.time() - t0:.0f}s", flush=True)
+    m1, spreads = [], []
+    for key in sorted(texts):
+        b, sp = parse_fxcm(texts[key], start, end)
+        m1.extend(b)
+        spreads.extend(sp)
+    m1.sort(key=lambda b: b["t"])
+    dedup = []
+    for b in m1:
+        if not dedup or b["t"] != dedup[-1]["t"]:
+            dedup.append(b)
+    SPREADS[pair] = statistics.median(spreads) if spreads else None
+    return to_m5(dedup), len(dedup), failed
+
+
+SPREADS = {}
+SOURCE = {"name": "Dukascopy BID 1-minute candles -> 5-minute bars"}
+
+
+def probe():
+    """Pick the data source that answers from this machine: Dukascopy first, FXCM's public candle files second."""
+    want = os.environ.get("FX_SOURCE", "auto")
+    tests = []
+    if want in ("auto", "dukascopy"):
+        t0 = time.time()
+        try:
+            n = len(fetch_day("EURUSD", dt.date(2025, 3, 4), tries=1))
+            tests.append(("dukascopy", n > 0, f"{n} bytes in {time.time() - t0:.1f}s"))
+        except Exception as e:  # noqa: BLE001
+            tests.append(("dukascopy", False, f"{type(e).__name__}: {e} after {time.time() - t0:.1f}s"))
+    if want in ("auto", "fxcm"):
+        t0 = time.time()
+        try:
+            n = len(fetch_fxcm_week("EURUSD", 2025, 10, tries=1))
+            tests.append(("fxcm", n > 0, f"{n} chars in {time.time() - t0:.1f}s"))
+        except Exception as e:  # noqa: BLE001
+            tests.append(("fxcm", False, f"{type(e).__name__}: {e} after {time.time() - t0:.1f}s"))
+    for name, ok, info in tests:
+        print(f"probe {name}: {'OK' if ok else 'FAILED'} ({info})", flush=True)
+    for name, ok, _ in tests:
+        if ok:
+            return name
+    raise SystemExit("No data source reachable from this machine.")
+
+
 CACHE = os.environ.get("FX_CACHE_DIR", "")
 
 
@@ -92,14 +205,20 @@ def load_pair(pair, start, end, workers=8):
     if cpath and os.path.exists(cpath):
         with gzip.open(cpath, "rt") as f:
             c = json.load(f)
+        SOURCE.setdefault("cached", {})[pair] = c.get("source", "dukascopy")
+        if c.get("spread") is not None:
+            SPREADS[pair] = c["spread"]
         return [{"t": fx.parse_ts(b[0]), "o": b[1], "h": b[2], "l": b[3], "c": b[4]} for b in c["bars"]], c["m1"], []
     if os.environ.get("FX_OFFLINE"):
         return [], 0, ["not in cache"]
-    bars, n1, failed = _download(pair, start, end, workers)
-    if cpath and not failed:
+    if SOURCE.get("use") == "fxcm":
+        bars, n1, failed = download_fxcm(pair, start, end)
+    else:
+        bars, n1, failed = _download(pair, start, end, workers)
+    if cpath and bars and len(failed) <= 20:   # a few missing files only thin the sample
         os.makedirs(CACHE, exist_ok=True)
         with gzip.open(cpath, "wt") as f:
-            json.dump({"m1": n1, "bars": [[fx.fmt_ts(b["t"]), b["o"], b["h"], b["l"], b["c"]] for b in bars]}, f)
+            json.dump({"m1": n1, "source": SOURCE.get("use", "dukascopy"), "spread": SPREADS.get(pair), "bars": [[fx.fmt_ts(b["t"]), b["o"], b["h"], b["l"], b["c"]] for b in bars]}, f)
     return bars, n1, failed
 
 
@@ -107,14 +226,21 @@ def _download(pair, start, end, workers):
     days = [start + dt.timedelta(days=k) for k in range((end - start).days + 1)]
     days = [d for d in days if d.weekday() != 5]  # Saturday never trades
     blobs, failed = {}, []
+    t0 = time.time()
     with cf.ThreadPoolExecutor(workers) as ex:
         futs = {ex.submit(fetch_day, pair, d): d for d in days}
-        for f in cf.as_completed(futs):
+        for k, f in enumerate(cf.as_completed(futs), 1):
             d = futs[f]
             try:
                 blobs[d] = f.result()
             except Exception as e:  # noqa: BLE001
                 failed.append(str(e)[:120])
+            if k % 100 == 0:
+                print(f"  {pair}: {k}/{len(days)} days, {len(failed)} failed, {time.time() - t0:.0f}s", flush=True)
+            if k >= 40 and len(failed) == k:
+                for g in futs:
+                    g.cancel()
+                raise RuntimeError(f"{pair}: first {k} downloads all failed, e.g. {failed[0]}")
     m1 = []
     for d in sorted(blobs):
         m1.extend(parse_day(pair, d, blobs[d]))
@@ -159,6 +285,8 @@ def main(start_s, end_s, outdir, only=None):
     Otherwise analyse all pairs, loading cached bars where present."""
     start, end = dt.date.fromisoformat(start_s), dt.date.fromisoformat(end_s)
     data, meta = {}, {}
+    if only:
+        SOURCE["use"] = probe()
     for sym, _y, _td, pip, cost in fx.PAIRS:
         if only and sym != only:
             continue
@@ -169,6 +297,9 @@ def main(start_s, end_s, outdir, only=None):
                      "first": fx.fmt_ts(bars[0]["t"]) if bars else None, "last": fx.fmt_ts(bars[-1]["t"]) if bars else None,
                      "seconds": round(time.time() - t0)}
         meta[sym]["invalid_records"] = STATS["invalid"]
+        meta[sym]["source"] = SOURCE.get("use") or SOURCE.get("cached", {}).get(sym)
+        if SPREADS.get(sym) is not None:
+            meta[sym]["median_spread_pips"] = round(SPREADS[sym] / pip, 2)
         print(sym, meta[sym], flush=True)
         if STATS["records"] and STATS["invalid"] > 0.05 * STATS["records"]:
             raise SystemExit(f"{sym}: {STATS['invalid']} of {STATS['records']} records fail the OHLC check; field order is wrong")
@@ -179,7 +310,9 @@ def main(start_s, end_s, outdir, only=None):
     if missing:
         print("No bars for:", missing, flush=True)
 
-    res = {"period": [start_s, end_s], "source": "Dukascopy BID 1-minute candles -> 5-minute bars",
+    names = {"dukascopy": "Dukascopy", "fxcm": "FXCM public candle files"}
+    used = sorted({names.get(m.get("source"), str(m.get("source"))) for m in meta.values() if m.get("m5_bars")})
+    res = {"period": [start_s, end_s], "source": f"{', '.join(used) or 'none'}: BID 1-minute candles -> 5-minute bars",
            "rules": fx.RULES, "costs_pips": {p[0]: p[4] for p in fx.PAIRS}, "data": meta, "variants": {}}
     for vname, over in VARIANTS:
         rules = {**fx.RULES, **over}
@@ -242,7 +375,9 @@ def report(res):
     md += "\n## Robustness variants (double sweep, all pairs)\n\n" + hdr
     for v, b in res["variants"].items():
         md += row(v, b["double"]["all"])
-    md += "\n## Data\n\n" + "".join(f"- {k}: {v['m5_bars']} 5-min bars, {v['first']} to {v['last']}, failed days {v['failed_days']}\n" for k, v in res["data"].items())
+    md += "\n## Data\n\n" + "".join(f"- {k}: {v['m5_bars']} 5-min bars, {v['first']} to {v['last']}, source {v.get('source')}, failed files {v['failed_days']}"
+                                     + (f", median bid/ask spread {v['median_spread_pips']} pips" if v.get('median_spread_pips') is not None else "") + "\n"
+                                     for k, v in res["data"].items())
     return md
 
 

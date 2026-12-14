@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Download ${{ matrix.pair }} 1-minute bars from Dukascopy
-        timeout-minutes: 65
+        timeout-minutes: 55
         env:
           FX_CACHE_DIR: fxcache
         run: python .github/scripts/fx_backtest_dukascopy.py "$START" "$END" research ${{ matrix.pair }}
