@@ -1,0 +1,31 @@
+# Temporary: one-off multi-year backtest of the forex page's double-sweep CRT rule.
+# Runs only on pushes to the development branch and commits its report back; removed before merging.
+name: FX CRT research backtest
+on:
+  push:
+    branches: [ccr-b4daa4f4-w1k96g]
+    paths: ['.github/workflows/fx-research.yml', '.github/scripts/fx_backtest_dukascopy.py', '.github/scripts/fx.py']
+permissions:
+  contents: write
+concurrency:
+  group: fx-research
+  cancel-in-progress: true
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Backtest on Dukascopy 1-minute bars
+        run: python .github/scripts/fx_backtest_dukascopy.py 2024-01-01 2026-12-11 research
+      - name: Commit report
+        if: always() && hashFiles('research/fx_crt_backtest.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/fx_crt_backtest.json research/fx_crt_backtest.md
+          git commit -m "FX CRT research backtest results [skip ci]"
+          git push
