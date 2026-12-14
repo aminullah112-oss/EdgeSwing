@@ -3,7 +3,7 @@
   "2024-01-01",
   "2026-12-11"
  ],
- "source": "Dukascopy BID 1-minute candles -> 5-minute bars",
+ "source": "FXCM public candle files: BID 1-minute candles -> 5-minute bars",
  "rules": {
   "bar_min": 5,
   "session_utc": [
@@ -28,327 +28,1992 @@
  },
  "data": {
   "EURUSD": {
-   "m1_bars": 0,
-   "m5_bars": 0,
-   "failed_days": 1,
-   "failed_sample": [
-    "not in cache"
-   ],
-   "first": null,
-   "last": null,
-   "seconds": 0,
-   "invalid_records": 0
+   "m1_bars": 935101,
+   "m5_bars": 187677,
+   "failed_days": 0,
+   "failed_sample": [],
+   "first": "2024-01-07T22:05",
+   "last": "2026-12-11T21:55",
+   "seconds": 1,
+   "invalid_records": 0,
+   "source": "fxcm",
+   "median_spread_pips": 0.2
   },
   "GBPUSD": {
-   "m1_bars": 0,
-   "m5_bars": 0,
-   "failed_days": 1,
-   "failed_sample": [
-    "not in cache"
-   ],
-   "first": null,
-   "last": null,
-   "seconds": 0,
-   "invalid_records": 0
+   "m1_bars": 935166,
+   "m5_bars": 187579,
+   "failed_days": 0,
+   "failed_sample": [],
+   "first": "2024-01-07T22:05",
+   "last": "2026-12-11T21:55",
+   "seconds": 1,
+   "invalid_records": 0,
+   "source": "fxcm",
+   "median_spread_pips": 0.4
   },
   "USDJPY": {
-   "m1_bars": 0,
-   "m5_bars": 0,
-   "failed_days": 1,
-   "failed_sample": [
-    "not in cache"
-   ],
-   "first": null,
-   "last": null,
-   "seconds": 0,
-   "invalid_records": 0
+   "m1_bars": 930877,
+   "m5_bars": 187102,
+   "failed_days": 0,
+   "failed_sample": [],
+   "first": "2024-01-07T22:25",
+   "last": "2026-12-11T21:55",
+   "seconds": 1,
+   "invalid_records": 0,
+   "source": "fxcm",
+   "median_spread_pips": 0.4
   },
   "USDCHF": {
-   "m1_bars": 0,
-   "m5_bars": 0,
-   "failed_days": 1,
-   "failed_sample": [
-    "not in cache"
-   ],
-   "first": null,
-   "last": null,
-   "seconds": 0,
-   "invalid_records": 0
+   "m1_bars": 929720,
+   "m5_bars": 186664,
+   "failed_days": 0,
+   "failed_sample": [],
+   "first": "2024-01-07T22:05",
+   "last": "2026-12-11T21:55",
+   "seconds": 1,
+   "invalid_records": 0,
+   "source": "fxcm",
+   "median_spread_pips": 0.4
   },
   "AUDUSD": {
-   "m1_bars": 0,
-   "m5_bars": 0,
-   "failed_days": 1,
-   "failed_sample": [
-    "not in cache"
-   ],
-   "first": null,
-   "last": null,
-   "seconds": 0,
-   "invalid_records": 0
+   "m1_bars": 933372,
+   "m5_bars": 187556,
+   "failed_days": 0,
+   "failed_sample": [],
+   "first": "2024-01-07T22:00",
+   "last": "2026-12-11T21:55",
+   "seconds": 1,
+   "invalid_records": 0,
+   "source": "fxcm",
+   "median_spread_pips": 0.2
   },
   "USDCAD": {
-   "m1_bars": 0,
-   "m5_bars": 0,
-   "failed_days": 1,
-   "failed_sample": [
-    "not in cache"
-   ],
-   "first": null,
-   "last": null,
-   "seconds": 0,
-   "invalid_records": 0
+   "m1_bars": 932719,
+   "m5_bars": 187459,
+   "failed_days": 0,
+   "failed_sample": [],
+   "first": "2024-01-07T22:15",
+   "last": "2026-12-11T21:55",
+   "seconds": 1,
+   "invalid_records": 0,
+   "source": "fxcm",
+   "median_spread_pips": 0.4
   },
   "NZDUSD": {
-   "m1_bars": 0,
-   "m5_bars": 0,
-   "failed_days": 1,
-   "failed_sample": [
-    "not in cache"
-   ],
-   "first": null,
-   "last": null,
-   "seconds": 0,
-   "invalid_records": 0
+   "m1_bars": 933411,
+   "m5_bars": 187508,
+   "failed_days": 0,
+   "failed_sample": [],
+   "first": "2024-01-07T22:00",
+   "last": "2026-12-11T21:55",
+   "seconds": 1,
+   "invalid_records": 0,
+   "source": "fxcm",
+   "median_spread_pips": 0.3
   }
  },
  "variants": {
   "Page rules": {
    "double": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 868,
+     "win_rate": 38.0,
+     "mean_r": -0.19,
+     "median_r": -1.121,
+     "t_stat": -4.18,
+     "profit_factor": 0.73,
+     "total_r": -164.49,
+     "max_drawdown_r": 174.35,
+     "first_half_mean_r": -0.226,
+     "second_half_mean_r": -0.153,
+     "gross_mean_r": 0.041,
+     "gross_t": 0.9,
+     "avg_cost_r": 0.23,
+     "avg_risk_pips": 6.6,
+     "avg_rr": 2.15,
+     "target_rate": 28.8,
+     "exits": {
+      "target": 250,
+      "stop": 480,
+      "time": 138,
+      "gap": 0
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.19R after costs, t = -4.18."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 129,
+      "win_rate": 38.8,
+      "mean_r": -0.153,
+      "median_r": -1.097,
+      "t_stat": -1.34,
+      "profit_factor": 0.77,
+      "total_r": -19.71,
+      "max_drawdown_r": 27.28,
+      "first_half_mean_r": -0.264,
+      "second_half_mean_r": -0.043,
+      "gross_mean_r": 0.026,
+      "gross_t": 0.23,
+      "avg_cost_r": 0.179,
+      "avg_risk_pips": 6.1,
+      "avg_rr": 2.02,
+      "target_rate": 27.1,
+      "exits": {
+       "target": 35,
+       "stop": 70,
+       "time": 24,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.15R after costs, t = -1.34.",
+      "skips": {
+       "target too close": 58,
+       "stop too tight": 119
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 181,
+      "win_rate": 39.2,
+      "mean_r": -0.185,
+      "median_r": -1.149,
+      "t_stat": -1.83,
+      "profit_factor": 0.74,
+      "total_r": -33.51,
+      "max_drawdown_r": 37.04,
+      "first_half_mean_r": -0.261,
+      "second_half_mean_r": -0.111,
+      "gross_mean_r": 0.044,
+      "gross_t": 0.44,
+      "avg_cost_r": 0.229,
+      "avg_risk_pips": 7.0,
+      "avg_rr": 2.15,
+      "target_rate": 28.7,
+      "exits": {
+       "target": 52,
+       "stop": 102,
+       "time": 27,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.18R after costs, t = -1.83.",
+      "skips": {
+       "target too close": 57,
+       "stop too tight": 76
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 203,
+      "win_rate": 31.5,
+      "mean_r": -0.174,
+      "median_r": -1.11,
+      "t_stat": -1.66,
+      "profit_factor": 0.77,
+      "total_r": -35.34,
+      "max_drawdown_r": 38.55,
+      "first_half_mean_r": -0.282,
+      "second_half_mean_r": -0.067,
+      "gross_mean_r": -0.011,
+      "gross_t": -0.11,
+      "avg_cost_r": 0.163,
+      "avg_risk_pips": 8.1,
+      "avg_rr": 2.74,
+      "target_rate": 23.6,
+      "exits": {
+       "target": 48,
+       "stop": 129,
+       "time": 26,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.17R after costs, t = -1.66.",
+      "skips": {
+       "stop too tight": 58,
+       "target too close": 50
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 109,
+      "win_rate": 39.4,
+      "mean_r": -0.179,
+      "median_r": -0.948,
+      "t_stat": -1.47,
+      "profit_factor": 0.74,
+      "total_r": -19.55,
+      "max_drawdown_r": 21.0,
+      "first_half_mean_r": -0.069,
+      "second_half_mean_r": -0.287,
+      "gross_mean_r": 0.109,
+      "gross_t": 0.9,
+      "avg_cost_r": 0.289,
+      "avg_risk_pips": 6.0,
+      "avg_rr": 1.86,
+      "target_rate": 33.9,
+      "exits": {
+       "target": 37,
+       "stop": 54,
+       "time": 18,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.18R after costs, t = -1.47.",
+      "skips": {
+       "target too close": 59,
+       "stop too tight": 121
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 76,
+      "win_rate": 44.7,
+      "mean_r": -0.146,
+      "median_r": -1.031,
+      "t_stat": -1.06,
+      "profit_factor": 0.77,
+      "total_r": -11.09,
+      "max_drawdown_r": 16.56,
+      "first_half_mean_r": -0.142,
+      "second_half_mean_r": -0.15,
+      "gross_mean_r": 0.082,
+      "gross_t": 0.59,
+      "avg_cost_r": 0.228,
+      "avg_risk_pips": 5.5,
+      "avg_rr": 1.75,
+      "target_rate": 36.8,
+      "exits": {
+       "target": 28,
+       "stop": 38,
+       "time": 10,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.15R after costs, t = -1.06.",
+      "skips": {
+       "target too close": 53,
+       "stop too tight": 107
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 107,
+      "win_rate": 38.3,
+      "mean_r": -0.283,
+      "median_r": -1.2,
+      "t_stat": -2.26,
+      "profit_factor": 0.63,
+      "total_r": -30.3,
+      "max_drawdown_r": 39.31,
+      "first_half_mean_r": -0.2,
+      "second_half_mean_r": -0.365,
+      "gross_mean_r": 0.007,
+      "gross_t": 0.06,
+      "avg_cost_r": 0.29,
+      "avg_risk_pips": 5.9,
+      "avg_rr": 2.01,
+      "target_rate": 28.0,
+      "exits": {
+       "target": 30,
+       "stop": 61,
+       "time": 16,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.28R after costs, t = -2.26.",
+      "skips": {
+       "stop too tight": 127,
+       "target too close": 58
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 63,
+      "win_rate": 42.9,
+      "mean_r": -0.238,
+      "median_r": -0.759,
+      "t_stat": -1.63,
+      "profit_factor": 0.64,
+      "total_r": -14.99,
+      "max_drawdown_r": 16.45,
+      "first_half_mean_r": -0.249,
+      "second_half_mean_r": -0.228,
+      "gross_mean_r": 0.116,
+      "gross_t": 0.8,
+      "avg_cost_r": 0.354,
+      "avg_risk_pips": 5.4,
+      "avg_rr": 1.75,
+      "target_rate": 31.7,
+      "exits": {
+       "target": 20,
+       "stop": 26,
+       "time": 17,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.24R after costs, t = -1.63.",
+      "skips": {
+       "stop too tight": 132,
+       "target too close": 54
+      }
      }
     },
-    "by_year": {},
-    "by_session": {},
-    "by_side": {},
-    "by_hour": {},
+    "by_year": {
+     "2024": {
+      "n": 311,
+      "win_rate": 36.3,
+      "mean_r": -0.222,
+      "median_r": -1.105,
+      "t_stat": -3.01,
+      "profit_factor": 0.69,
+      "total_r": -69.03,
+      "max_drawdown_r": 81.39,
+      "first_half_mean_r": -0.084,
+      "second_half_mean_r": -0.359,
+      "gross_mean_r": 0.015,
+      "gross_t": 0.21,
+      "avg_cost_r": 0.237,
+      "avg_risk_pips": 6.6,
+      "avg_rr": 2.09,
+      "target_rate": 27.3,
+      "exits": {
+       "target": 85,
+       "stop": 169,
+       "time": 57,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.22R after costs, t = -3.01."
+     },
+     "2025": {
+      "n": 328,
+      "win_rate": 38.1,
+      "mean_r": -0.159,
+      "median_r": -1.114,
+      "t_stat": -2.08,
+      "profit_factor": 0.78,
+      "total_r": -52.29,
+      "max_drawdown_r": 52.29,
+      "first_half_mean_r": -0.234,
+      "second_half_mean_r": -0.084,
+      "gross_mean_r": 0.063,
+      "gross_t": 0.82,
+      "avg_cost_r": 0.222,
+      "avg_risk_pips": 6.9,
+      "avg_rr": 2.28,
+      "target_rate": 27.7,
+      "exits": {
+       "target": 91,
+       "stop": 184,
+       "time": 53,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.16R after costs, t = -2.08."
+     },
+     "2026": {
+      "n": 229,
+      "win_rate": 40.2,
+      "mean_r": -0.189,
+      "median_r": -1.138,
+      "t_stat": -2.18,
+      "profit_factor": 0.73,
+      "total_r": -43.17,
+      "max_drawdown_r": 49.29,
+      "first_half_mean_r": -0.069,
+      "second_half_mean_r": -0.307,
+      "gross_mean_r": 0.043,
+      "gross_t": 0.5,
+      "avg_cost_r": 0.232,
+      "avg_risk_pips": 6.3,
+      "avg_rr": 2.04,
+      "target_rate": 32.3,
+      "exits": {
+       "target": 74,
+       "stop": 127,
+       "time": 28,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.19R after costs, t = -2.18."
+     }
+    },
+    "by_session": {
+     "London": {
+      "n": 405,
+      "win_rate": 36.0,
+      "mean_r": -0.29,
+      "median_r": -1.127,
+      "t_stat": -4.85,
+      "profit_factor": 0.6,
+      "total_r": -117.61,
+      "max_drawdown_r": 121.14,
+      "first_half_mean_r": -0.317,
+      "second_half_mean_r": -0.264,
+      "gross_mean_r": -0.053,
+      "gross_t": -0.9,
+      "avg_cost_r": 0.237,
+      "avg_risk_pips": 6.3,
+      "avg_rr": 2.05,
+      "target_rate": 26.9,
+      "exits": {
+       "target": 109,
+       "stop": 224,
+       "time": 72,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.29R after costs, t = -4.85."
+     },
+     "London/NY overlap": {
+      "n": 463,
+      "win_rate": 39.7,
+      "mean_r": -0.101,
+      "median_r": -1.112,
+      "t_stat": -1.52,
+      "profit_factor": 0.85,
+      "total_r": -46.88,
+      "max_drawdown_r": 71.68,
+      "first_half_mean_r": -0.142,
+      "second_half_mean_r": -0.061,
+      "gross_mean_r": 0.123,
+      "gross_t": 1.85,
+      "avg_cost_r": 0.224,
+      "avg_risk_pips": 6.9,
+      "avg_rr": 2.24,
+      "target_rate": 30.5,
+      "exits": {
+       "target": 141,
+       "stop": 256,
+       "time": 66,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.10R after costs, t = -1.52."
+     }
+    },
+    "by_side": {
+     "long": {
+      "n": 453,
+      "win_rate": 38.2,
+      "mean_r": -0.211,
+      "median_r": -1.127,
+      "t_stat": -3.39,
+      "profit_factor": 0.71,
+      "total_r": -95.48,
+      "max_drawdown_r": 101.96,
+      "first_half_mean_r": -0.336,
+      "second_half_mean_r": -0.086,
+      "gross_mean_r": 0.017,
+      "gross_t": 0.27,
+      "avg_cost_r": 0.227,
+      "avg_risk_pips": 6.7,
+      "avg_rr": 2.14,
+      "target_rate": 28.9,
+      "exits": {
+       "target": 131,
+       "stop": 257,
+       "time": 65,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.21R after costs, t = -3.39."
+     },
+     "short": {
+      "n": 415,
+      "win_rate": 37.8,
+      "mean_r": -0.166,
+      "median_r": -1.113,
+      "t_stat": -2.51,
+      "profit_factor": 0.76,
+      "total_r": -69.01,
+      "max_drawdown_r": 84.66,
+      "first_half_mean_r": -0.121,
+      "second_half_mean_r": -0.212,
+      "gross_mean_r": 0.067,
+      "gross_t": 1.01,
+      "avg_cost_r": 0.233,
+      "avg_risk_pips": 6.5,
+      "avg_rr": 2.16,
+      "target_rate": 28.7,
+      "exits": {
+       "target": 119,
+       "stop": 223,
+       "time": 73,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.17R after costs, t = -2.51."
+     }
+    },
+    "by_hour": {
+     "07": {
+      "n": 126,
+      "win_rate": 34.9,
+      "mean_r": -0.33,
+      "median_r": -1.149,
+      "t_stat": -3.1,
+      "profit_factor": 0.57,
+      "total_r": -41.53,
+      "max_drawdown_r": 43.59,
+      "first_half_mean_r": -0.228,
+      "second_half_mean_r": -0.431,
+      "gross_mean_r": -0.098,
+      "gross_t": -0.93,
+      "avg_cost_r": 0.232,
+      "avg_risk_pips": 6.3,
+      "avg_rr": 2.04,
+      "target_rate": 31.0,
+      "exits": {
+       "target": 39,
+       "stop": 75,
+       "time": 12,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.33R after costs, t = -3.10."
+     },
+     "08": {
+      "n": 103,
+      "win_rate": 46.6,
+      "mean_r": -0.045,
+      "median_r": -0.27,
+      "t_stat": -0.36,
+      "profit_factor": 0.92,
+      "total_r": -4.65,
+      "max_drawdown_r": 11.66,
+      "first_half_mean_r": -0.012,
+      "second_half_mean_r": -0.078,
+      "gross_mean_r": 0.188,
+      "gross_t": 1.5,
+      "avg_cost_r": 0.234,
+      "avg_risk_pips": 6.5,
+      "avg_rr": 2.11,
+      "target_rate": 27.2,
+      "exits": {
+       "target": 28,
+       "stop": 45,
+       "time": 30,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.04R after costs, t = -0.36."
+     },
+     "09": {
+      "n": 52,
+      "win_rate": 19.2,
+      "mean_r": -0.64,
+      "median_r": -1.181,
+      "t_stat": -4.72,
+      "profit_factor": 0.26,
+      "total_r": -33.26,
+      "max_drawdown_r": 34.18,
+      "first_half_mean_r": -0.358,
+      "second_half_mean_r": -0.922,
+      "gross_mean_r": -0.397,
+      "gross_t": -2.97,
+      "avg_cost_r": 0.242,
+      "avg_risk_pips": 6.5,
+      "avg_rr": 2.15,
+      "target_rate": 11.5,
+      "exits": {
+       "target": 6,
+       "stop": 32,
+       "time": 14,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.64R after costs, t = -4.72."
+     },
+     "10": {
+      "n": 45,
+      "win_rate": 40.0,
+      "mean_r": -0.244,
+      "median_r": -1.102,
+      "t_stat": -1.4,
+      "profit_factor": 0.63,
+      "total_r": -10.98,
+      "max_drawdown_r": 17.26,
+      "first_half_mean_r": -0.668,
+      "second_half_mean_r": 0.161,
+      "gross_mean_r": 0.002,
+      "gross_t": 0.01,
+      "avg_cost_r": 0.246,
+      "avg_risk_pips": 6.0,
+      "avg_rr": 1.95,
+      "target_rate": 26.7,
+      "exits": {
+       "target": 12,
+       "stop": 24,
+       "time": 9,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.24R after costs, t = -1.40."
+     },
+     "11": {
+      "n": 79,
+      "win_rate": 32.9,
+      "mean_r": -0.344,
+      "median_r": -1.167,
+      "t_stat": -2.47,
+      "profit_factor": 0.56,
+      "total_r": -27.18,
+      "max_drawdown_r": 27.18,
+      "first_half_mean_r": -0.608,
+      "second_half_mean_r": -0.087,
+      "gross_mean_r": -0.103,
+      "gross_t": -0.74,
+      "avg_cost_r": 0.241,
+      "avg_risk_pips": 6.2,
+      "avg_rr": 1.98,
+      "target_rate": 30.4,
+      "exits": {
+       "target": 24,
+       "stop": 48,
+       "time": 7,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.34R after costs, t = -2.47."
+     },
+     "12": {
+      "n": 128,
+      "win_rate": 36.7,
+      "mean_r": -0.236,
+      "median_r": -1.126,
+      "t_stat": -2.04,
+      "profit_factor": 0.68,
+      "total_r": -30.2,
+      "max_drawdown_r": 38.9,
+      "first_half_mean_r": -0.378,
+      "second_half_mean_r": -0.093,
+      "gross_mean_r": -0.001,
+      "gross_t": -0.01,
+      "avg_cost_r": 0.235,
+      "avg_risk_pips": 6.5,
+      "avg_rr": 1.84,
+      "target_rate": 32.8,
+      "exits": {
+       "target": 42,
+       "stop": 74,
+       "time": 12,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.24R after costs, t = -2.04."
+     },
+     "13": {
+      "n": 130,
+      "win_rate": 45.4,
+      "mean_r": 0.043,
+      "median_r": -1.098,
+      "t_stat": 0.33,
+      "profit_factor": 1.06,
+      "total_r": 5.54,
+      "max_drawdown_r": 16.59,
+      "first_half_mean_r": 0.01,
+      "second_half_mean_r": 0.075,
+      "gross_mean_r": 0.272,
+      "gross_t": 2.07,
+      "avg_cost_r": 0.23,
+      "avg_risk_pips": 6.9,
+      "avg_rr": 2.22,
+      "target_rate": 36.2,
+      "exits": {
+       "target": 47,
+       "stop": 69,
+       "time": 14,
+       "gap": 0
+      },
+      "verdict": "weak",
+      "verdict_reason": "Mean +0.04R after costs but t = 0.33 or one half is negative."
+     },
+     "14": {
+      "n": 123,
+      "win_rate": 38.2,
+      "mean_r": -0.062,
+      "median_r": -1.133,
+      "t_stat": -0.46,
+      "profit_factor": 0.91,
+      "total_r": -7.67,
+      "max_drawdown_r": 19.43,
+      "first_half_mean_r": -0.035,
+      "second_half_mean_r": -0.089,
+      "gross_mean_r": 0.156,
+      "gross_t": 1.16,
+      "avg_cost_r": 0.218,
+      "avg_risk_pips": 6.9,
+      "avg_rr": 2.41,
+      "target_rate": 28.5,
+      "exits": {
+       "target": 35,
+       "stop": 65,
+       "time": 23,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.06R after costs, t = -0.46."
+     },
+     "15": {
+      "n": 82,
+      "win_rate": 37.8,
+      "mean_r": -0.178,
+      "median_r": -1.111,
+      "t_stat": -1.11,
+      "profit_factor": 0.76,
+      "total_r": -14.56,
+      "max_drawdown_r": 22.42,
+      "first_half_mean_r": -0.237,
+      "second_half_mean_r": -0.118,
+      "gross_mean_r": 0.03,
+      "gross_t": 0.19,
+      "avg_cost_r": 0.208,
+      "avg_risk_pips": 7.3,
+      "avg_rr": 2.64,
+      "target_rate": 20.7,
+      "exits": {
+       "target": 17,
+       "stop": 48,
+       "time": 17,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.18R after costs, t = -1.11."
+     }
+    },
     "cost_sensitivity": {
      "0.5x": {
-      "n": 0
+      "n": 868,
+      "win_rate": 38.8,
+      "mean_r": -0.074,
+      "median_r": -1.061,
+      "t_stat": -1.65,
+      "profit_factor": 0.88,
+      "total_r": -64.61,
+      "max_drawdown_r": 86.57,
+      "first_half_mean_r": -0.112,
+      "second_half_mean_r": -0.037
      },
      "1.5x": {
-      "n": 0
+      "n": 868,
+      "win_rate": 37.2,
+      "mean_r": -0.305,
+      "median_r": -1.182,
+      "t_stat": -6.7,
+      "profit_factor": 0.61,
+      "total_r": -264.36,
+      "max_drawdown_r": 267.57,
+      "first_half_mean_r": -0.34,
+      "second_half_mean_r": -0.269
      },
      "2.0x": {
-      "n": 0
+      "n": 868,
+      "win_rate": 36.6,
+      "mean_r": -0.42,
+      "median_r": -1.25,
+      "t_stat": -9.19,
+      "profit_factor": 0.51,
+      "total_r": -364.24,
+      "max_drawdown_r": 366.28,
+      "first_half_mean_r": -0.454,
+      "second_half_mean_r": -0.385
      }
     },
-    "trades_per_week": 0.0
+    "trades_per_week": 5.65
    },
    "single": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 12832,
+     "win_rate": 36.6,
+     "mean_r": -0.224,
+     "median_r": -1.072,
+     "t_stat": -19.8,
+     "profit_factor": 0.67,
+     "total_r": -2873.36,
+     "max_drawdown_r": 2878.15,
+     "first_half_mean_r": -0.202,
+     "second_half_mean_r": -0.246,
+     "gross_mean_r": -0.005,
+     "gross_t": -0.45,
+     "avg_cost_r": 0.219,
+     "avg_risk_pips": 7.4,
+     "avg_rr": 2.54,
+     "target_rate": 17.4,
+     "exits": {
+      "target": 2232,
+      "stop": 6546,
+      "time": 4054,
+      "gap": 0
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.22R after costs, t = -19.80."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1937,
+      "win_rate": 38.0,
+      "mean_r": -0.171,
+      "median_r": -1.061,
+      "t_stat": -5.96,
+      "profit_factor": 0.73,
+      "total_r": -330.73,
+      "max_drawdown_r": 333.93,
+      "first_half_mean_r": -0.191,
+      "second_half_mean_r": -0.15,
+      "gross_mean_r": -0.009,
+      "gross_t": -0.3,
+      "avg_cost_r": 0.162,
+      "avg_risk_pips": 7.2,
+      "avg_rr": 2.47,
+      "target_rate": 17.5,
+      "exits": {
+       "target": 339,
+       "stop": 986,
+       "time": 612,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.17R after costs, t = -5.96.",
+      "skips": {
+       "stop too tight": 1013,
+       "target too close": 450,
+       "trade already open": 261
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2298,
+      "win_rate": 37.1,
+      "mean_r": -0.183,
+      "median_r": -1.114,
+      "t_stat": -6.45,
+      "profit_factor": 0.74,
+      "total_r": -419.96,
+      "max_drawdown_r": 433.54,
+      "first_half_mean_r": -0.17,
+      "second_half_mean_r": -0.195,
+      "gross_mean_r": 0.026,
+      "gross_t": 0.92,
+      "avg_cost_r": 0.209,
+      "avg_risk_pips": 7.9,
+      "avg_rr": 2.69,
+      "target_rate": 18.0,
+      "exits": {
+       "target": 414,
+       "stop": 1229,
+       "time": 655,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.18R after costs, t = -6.45.",
+      "skips": {
+       "trade already open": 315,
+       "stop too tight": 806,
+       "target too close": 385
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2493,
+      "win_rate": 35.1,
+      "mean_r": -0.153,
+      "median_r": -1.083,
+      "t_stat": -5.31,
+      "profit_factor": 0.78,
+      "total_r": -381.0,
+      "max_drawdown_r": 383.48,
+      "first_half_mean_r": -0.147,
+      "second_half_mean_r": -0.158,
+      "gross_mean_r": -0.005,
+      "gross_t": -0.16,
+      "avg_cost_r": 0.148,
+      "avg_risk_pips": 9.5,
+      "avg_rr": 3.2,
+      "target_rate": 15.7,
+      "exits": {
+       "target": 391,
+       "stop": 1425,
+       "time": 677,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.15R after costs, t = -5.31.",
+      "skips": {
+       "stop too tight": 638,
+       "trade already open": 331,
+       "target too close": 350
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1685,
+      "win_rate": 36.3,
+      "mean_r": -0.305,
+      "median_r": -1.056,
+      "t_stat": -10.43,
+      "profit_factor": 0.57,
+      "total_r": -513.43,
+      "max_drawdown_r": 513.43,
+      "first_half_mean_r": -0.21,
+      "second_half_mean_r": -0.399,
+      "gross_mean_r": -0.031,
+      "gross_t": -1.07,
+      "avg_cost_r": 0.274,
+      "avg_risk_pips": 6.6,
+      "avg_rr": 2.3,
+      "target_rate": 17.9,
+      "exits": {
+       "target": 302,
+       "stop": 831,
+       "time": 552,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.30R after costs, t = -10.43.",
+      "skips": {
+       "stop too tight": 1268,
+       "target too close": 463,
+       "trade already open": 257
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1419,
+      "win_rate": 38.2,
+      "mean_r": -0.22,
+      "median_r": -0.556,
+      "t_stat": -7.28,
+      "profit_factor": 0.65,
+      "total_r": -311.79,
+      "max_drawdown_r": 314.71,
+      "first_half_mean_r": -0.184,
+      "second_half_mean_r": -0.255,
+      "gross_mean_r": -0.005,
+      "gross_t": -0.16,
+      "avg_cost_r": 0.215,
+      "avg_risk_pips": 6.2,
+      "avg_rr": 2.18,
+      "target_rate": 17.3,
+      "exits": {
+       "target": 246,
+       "stop": 646,
+       "time": 527,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.22R after costs, t = -7.28.",
+      "skips": {
+       "trade already open": 190,
+       "target too close": 440,
+       "stop too tight": 1440
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1781,
+      "win_rate": 35.5,
+      "mean_r": -0.286,
+      "median_r": -1.098,
+      "t_stat": -9.68,
+      "profit_factor": 0.59,
+      "total_r": -509.68,
+      "max_drawdown_r": 514.75,
+      "first_half_mean_r": -0.257,
+      "second_half_mean_r": -0.315,
+      "gross_mean_r": -0.02,
+      "gross_t": -0.67,
+      "avg_cost_r": 0.267,
+      "avg_risk_pips": 6.9,
+      "avg_rr": 2.39,
+      "target_rate": 18.1,
+      "exits": {
+       "target": 323,
+       "stop": 892,
+       "time": 566,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.29R after costs, t = -9.68.",
+      "skips": {
+       "stop too tight": 1242,
+       "trade already open": 251,
+       "target too close": 474
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1219,
+      "win_rate": 36.8,
+      "mean_r": -0.334,
+      "median_r": -0.685,
+      "t_stat": -10.49,
+      "profit_factor": 0.51,
+      "total_r": -406.77,
+      "max_drawdown_r": 407.71,
+      "first_half_mean_r": -0.329,
+      "second_half_mean_r": -0.338,
+      "gross_mean_r": -0.002,
+      "gross_t": -0.06,
+      "avg_cost_r": 0.332,
+      "avg_risk_pips": 5.9,
+      "avg_rr": 2.05,
+      "target_rate": 17.8,
+      "exits": {
+       "target": 217,
+       "stop": 537,
+       "time": 465,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.33R after costs, t = -10.49.",
+      "skips": {
+       "stop too tight": 1616,
+       "target too close": 456,
+       "trade already open": 180
+      }
      }
     },
-    "by_year": {},
-    "by_session": {},
-    "by_side": {},
-    "by_hour": {},
+    "by_year": {
+     "2024": {
+      "n": 4385,
+      "win_rate": 37.6,
+      "mean_r": -0.197,
+      "median_r": -0.833,
+      "t_stat": -10.31,
+      "profit_factor": 0.7,
+      "total_r": -865.29,
+      "max_drawdown_r": 873.22,
+      "first_half_mean_r": -0.235,
+      "second_half_mean_r": -0.16,
+      "gross_mean_r": 0.023,
+      "gross_t": 1.22,
+      "avg_cost_r": 0.221,
+      "avg_risk_pips": 7.4,
+      "avg_rr": 2.52,
+      "target_rate": 18.0,
+      "exits": {
+       "target": 790,
+       "stop": 2121,
+       "time": 1474,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.20R after costs, t = -10.31."
+     },
+     "2025": {
+      "n": 4980,
+      "win_rate": 35.6,
+      "mean_r": -0.242,
+      "median_r": -1.092,
+      "t_stat": -12.98,
+      "profit_factor": 0.65,
+      "total_r": -1202.74,
+      "max_drawdown_r": 1211.93,
+      "first_half_mean_r": -0.225,
+      "second_half_mean_r": -0.258,
+      "gross_mean_r": -0.028,
+      "gross_t": -1.53,
+      "avg_cost_r": 0.213,
+      "avg_risk_pips": 7.7,
+      "avg_rr": 2.66,
+      "target_rate": 16.4,
+      "exits": {
+       "target": 818,
+       "stop": 2679,
+       "time": 1483,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.24R after costs, t = -12.98."
+     },
+     "2026": {
+      "n": 3467,
+      "win_rate": 36.9,
+      "mean_r": -0.232,
+      "median_r": -1.071,
+      "t_stat": -10.93,
+      "profit_factor": 0.66,
+      "total_r": -805.32,
+      "max_drawdown_r": 809.18,
+      "first_half_mean_r": -0.176,
+      "second_half_mean_r": -0.288,
+      "gross_mean_r": -0.008,
+      "gross_t": -0.36,
+      "avg_cost_r": 0.225,
+      "avg_risk_pips": 7.0,
+      "avg_rr": 2.41,
+      "target_rate": 18.0,
+      "exits": {
+       "target": 624,
+       "stop": 1746,
+       "time": 1097,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.23R after costs, t = -10.93."
+     }
+    },
+    "by_session": {
+     "London": {
+      "n": 6569,
+      "win_rate": 38.0,
+      "mean_r": -0.216,
+      "median_r": -0.813,
+      "t_stat": -14.17,
+      "profit_factor": 0.67,
+      "total_r": -1417.79,
+      "max_drawdown_r": 1420.77,
+      "first_half_mean_r": -0.197,
+      "second_half_mean_r": -0.235,
+      "gross_mean_r": 0.011,
+      "gross_t": 0.71,
+      "avg_cost_r": 0.227,
+      "avg_risk_pips": 7.0,
+      "avg_rr": 2.38,
+      "target_rate": 17.5,
+      "exits": {
+       "target": 1150,
+       "stop": 3171,
+       "time": 2248,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.22R after costs, t = -14.17."
+     },
+     "London/NY overlap": {
+      "n": 6263,
+      "win_rate": 35.1,
+      "mean_r": -0.232,
+      "median_r": -1.095,
+      "t_stat": -13.85,
+      "profit_factor": 0.67,
+      "total_r": -1455.57,
+      "max_drawdown_r": 1462.8,
+      "first_half_mean_r": -0.212,
+      "second_half_mean_r": -0.252,
+      "gross_mean_r": -0.022,
+      "gross_t": -1.3,
+      "avg_cost_r": 0.211,
+      "avg_risk_pips": 7.8,
+      "avg_rr": 2.72,
+      "target_rate": 17.3,
+      "exits": {
+       "target": 1082,
+       "stop": 3375,
+       "time": 1806,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.23R after costs, t = -13.85."
+     }
+    },
+    "by_side": {
+     "long": {
+      "n": 6268,
+      "win_rate": 36.9,
+      "mean_r": -0.224,
+      "median_r": -1.069,
+      "t_stat": -13.87,
+      "profit_factor": 0.67,
+      "total_r": -1402.65,
+      "max_drawdown_r": 1405.58,
+      "first_half_mean_r": -0.218,
+      "second_half_mean_r": -0.23,
+      "gross_mean_r": -0.008,
+      "gross_t": -0.47,
+      "avg_cost_r": 0.216,
+      "avg_risk_pips": 7.6,
+      "avg_rr": 2.5,
+      "target_rate": 17.6,
+      "exits": {
+       "target": 1105,
+       "stop": 3205,
+       "time": 1958,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.22R after costs, t = -13.87."
+     },
+     "short": {
+      "n": 6564,
+      "win_rate": 36.3,
+      "mean_r": -0.224,
+      "median_r": -1.074,
+      "t_stat": -14.14,
+      "profit_factor": 0.67,
+      "total_r": -1470.71,
+      "max_drawdown_r": 1473.25,
+      "first_half_mean_r": -0.187,
+      "second_half_mean_r": -0.261,
+      "gross_mean_r": -0.003,
+      "gross_t": -0.17,
+      "avg_cost_r": 0.221,
+      "avg_risk_pips": 7.3,
+      "avg_rr": 2.59,
+      "target_rate": 17.2,
+      "exits": {
+       "target": 1127,
+       "stop": 3341,
+       "time": 2096,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.22R after costs, t = -14.14."
+     }
+    },
+    "by_hour": {
+     "07": {
+      "n": 1478,
+      "win_rate": 37.3,
+      "mean_r": -0.222,
+      "median_r": -1.087,
+      "t_stat": -6.64,
+      "profit_factor": 0.68,
+      "total_r": -327.81,
+      "max_drawdown_r": 338.94,
+      "first_half_mean_r": -0.191,
+      "second_half_mean_r": -0.253,
+      "gross_mean_r": 0.005,
+      "gross_t": 0.14,
+      "avg_cost_r": 0.226,
+      "avg_risk_pips": 7.0,
+      "avg_rr": 2.25,
+      "target_rate": 22.7,
+      "exits": {
+       "target": 335,
+       "stop": 771,
+       "time": 372,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.22R after costs, t = -6.64."
+     },
+     "08": {
+      "n": 1536,
+      "win_rate": 39.6,
+      "mean_r": -0.185,
+      "median_r": -0.65,
+      "t_stat": -5.83,
+      "profit_factor": 0.71,
+      "total_r": -283.46,
+      "max_drawdown_r": 287.88,
+      "first_half_mean_r": -0.155,
+      "second_half_mean_r": -0.214,
+      "gross_mean_r": 0.032,
+      "gross_t": 1.02,
+      "avg_cost_r": 0.217,
+      "avg_risk_pips": 7.5,
+      "avg_rr": 2.55,
+      "target_rate": 15.8,
+      "exits": {
+       "target": 243,
+       "stop": 712,
+       "time": 581,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.18R after costs, t = -5.83."
+     },
+     "09": {
+      "n": 1227,
+      "win_rate": 35.6,
+      "mean_r": -0.26,
+      "median_r": -0.707,
+      "t_stat": -7.64,
+      "profit_factor": 0.6,
+      "total_r": -318.7,
+      "max_drawdown_r": 321.13,
+      "first_half_mean_r": -0.233,
+      "second_half_mean_r": -0.287,
+      "gross_mean_r": -0.034,
+      "gross_t": -1.0,
+      "avg_cost_r": 0.226,
+      "avg_risk_pips": 6.9,
+      "avg_rr": 2.57,
+      "target_rate": 10.7,
+      "exits": {
+       "target": 131,
+       "stop": 573,
+       "time": 523,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.26R after costs, t = -7.64."
+     },
+     "10": {
+      "n": 1117,
+      "win_rate": 34.6,
+      "mean_r": -0.305,
+      "median_r": -0.833,
+      "t_stat": -8.85,
+      "profit_factor": 0.55,
+      "total_r": -340.41,
+      "max_drawdown_r": 346.57,
+      "first_half_mean_r": -0.296,
+      "second_half_mean_r": -0.313,
+      "gross_mean_r": -0.07,
+      "gross_t": -2.04,
+      "avg_cost_r": 0.235,
+      "avg_risk_pips": 6.6,
+      "avg_rr": 2.36,
+      "target_rate": 12.9,
+      "exits": {
+       "target": 144,
+       "stop": 534,
+       "time": 439,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.30R after costs, t = -8.85."
+     },
+     "11": {
+      "n": 1211,
+      "win_rate": 42.6,
+      "mean_r": -0.122,
+      "median_r": -0.7,
+      "t_stat": -3.32,
+      "profit_factor": 0.81,
+      "total_r": -147.41,
+      "max_drawdown_r": 154.55,
+      "first_half_mean_r": -0.11,
+      "second_half_mean_r": -0.133,
+      "gross_mean_r": 0.111,
+      "gross_t": 3.04,
+      "avg_cost_r": 0.233,
+      "avg_risk_pips": 6.7,
+      "avg_rr": 2.16,
+      "target_rate": 24.5,
+      "exits": {
+       "target": 297,
+       "stop": 581,
+       "time": 333,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.12R after costs, t = -3.32."
+     },
+     "12": {
+      "n": 1295,
+      "win_rate": 37.4,
+      "mean_r": -0.209,
+      "median_r": -1.115,
+      "t_stat": -5.7,
+      "profit_factor": 0.7,
+      "total_r": -270.9,
+      "max_drawdown_r": 272.1,
+      "first_half_mean_r": -0.22,
+      "second_half_mean_r": -0.198,
+      "gross_mean_r": 0.02,
+      "gross_t": 0.54,
+      "avg_cost_r": 0.229,
+      "avg_risk_pips": 6.8,
+      "avg_rr": 2.21,
+      "target_rate": 24.9,
+      "exits": {
+       "target": 322,
+       "stop": 699,
+       "time": 274,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.21R after costs, t = -5.70."
+     },
+     "13": {
+      "n": 1699,
+      "win_rate": 33.8,
+      "mean_r": -0.256,
+      "median_r": -1.123,
+      "t_stat": -7.82,
+      "profit_factor": 0.65,
+      "total_r": -434.14,
+      "max_drawdown_r": 437.02,
+      "first_half_mean_r": -0.195,
+      "second_half_mean_r": -0.316,
+      "gross_mean_r": -0.039,
+      "gross_t": -1.19,
+      "avg_cost_r": 0.217,
+      "avg_risk_pips": 7.7,
+      "avg_rr": 2.77,
+      "target_rate": 18.5,
+      "exits": {
+       "target": 314,
+       "stop": 963,
+       "time": 422,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.26R after costs, t = -7.82."
+     },
+     "14": {
+      "n": 1713,
+      "win_rate": 36.2,
+      "mean_r": -0.19,
+      "median_r": -1.089,
+      "t_stat": -5.75,
+      "profit_factor": 0.73,
+      "total_r": -325.1,
+      "max_drawdown_r": 334.61,
+      "first_half_mean_r": -0.209,
+      "second_half_mean_r": -0.17,
+      "gross_mean_r": 0.011,
+      "gross_t": 0.33,
+      "avg_cost_r": 0.201,
+      "avg_risk_pips": 8.2,
+      "avg_rr": 2.85,
+      "target_rate": 17.0,
+      "exits": {
+       "target": 291,
+       "stop": 925,
+       "time": 497,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.19R after costs, t = -5.75."
+     },
+     "15": {
+      "n": 1556,
+      "win_rate": 33.5,
+      "mean_r": -0.273,
+      "median_r": -1.059,
+      "t_stat": -8.49,
+      "profit_factor": 0.6,
+      "total_r": -425.44,
+      "max_drawdown_r": 429.73,
+      "first_half_mean_r": -0.212,
+      "second_half_mean_r": -0.335,
+      "gross_mean_r": -0.074,
+      "gross_t": -2.29,
+      "avg_cost_r": 0.2,
+      "avg_risk_pips": 8.4,
+      "avg_rr": 2.93,
+      "target_rate": 10.0,
+      "exits": {
+       "target": 155,
+       "stop": 788,
+       "time": 613,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.27R after costs, t = -8.49."
+     }
+    },
     "cost_sensitivity": {
      "0.5x": {
-      "n": 0
+      "n": 12832,
+      "win_rate": 38.2,
+      "mean_r": -0.114,
+      "median_r": -1.034,
+      "t_stat": -10.15,
+      "profit_factor": 0.81,
+      "total_r": -1469.24,
+      "max_drawdown_r": 1474.32,
+      "first_half_mean_r": -0.095,
+      "second_half_mean_r": -0.134
      },
      "1.5x": {
-      "n": 0
+      "n": 12832,
+      "win_rate": 35.1,
+      "mean_r": -0.333,
+      "median_r": -1.114,
+      "t_stat": -29.39,
+      "profit_factor": 0.56,
+      "total_r": -4277.48,
+      "max_drawdown_r": 4281.97,
+      "first_half_mean_r": -0.308,
+      "second_half_mean_r": -0.358
      },
      "2.0x": {
-      "n": 0
+      "n": 12832,
+      "win_rate": 33.5,
+      "mean_r": -0.443,
+      "median_r": -1.161,
+      "t_stat": -38.86,
+      "profit_factor": 0.46,
+      "total_r": -5681.61,
+      "max_drawdown_r": 5685.79,
+      "first_half_mean_r": -0.415,
+      "second_half_mean_r": -0.47
      }
     },
-    "trades_per_week": 0.0
+    "trades_per_week": 83.56
    }
   },
   "Hold 24 bars (2 h)": {
    "double": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 868,
+     "win_rate": 37.2,
+     "mean_r": -0.193,
+     "median_r": -1.147,
+     "t_stat": -4.05,
+     "profit_factor": 0.74,
+     "total_r": -167.87,
+     "max_drawdown_r": 178.69,
+     "first_half_mean_r": -0.216,
+     "second_half_mean_r": -0.171,
+     "gross_mean_r": 0.037,
+     "gross_t": 0.77,
+     "avg_cost_r": 0.23,
+     "avg_risk_pips": 6.6,
+     "avg_rr": 2.15,
+     "target_rate": 32.9,
+     "exits": {
+      "target": 286,
+      "stop": 522,
+      "time": 60,
+      "gap": 0
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.19R after costs, t = -4.05."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 129,
+      "win_rate": 33.3,
+      "mean_r": -0.252,
+      "median_r": -1.141,
+      "t_stat": -2.2,
+      "profit_factor": 0.66,
+      "total_r": -32.49,
+      "max_drawdown_r": 40.45,
+      "first_half_mean_r": -0.406,
+      "second_half_mean_r": -0.1,
+      "gross_mean_r": -0.073,
+      "gross_t": -0.64,
+      "avg_cost_r": 0.179,
+      "avg_risk_pips": 6.1,
+      "avg_rr": 2.02,
+      "target_rate": 28.7,
+      "exits": {
+       "target": 37,
+       "stop": 80,
+       "time": 12,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.25R after costs, t = -2.20.",
+      "skips": {
+       "trade already open": 1,
+       "target too close": 57,
+       "stop too tight": 119
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 181,
+      "win_rate": 38.7,
+      "mean_r": -0.158,
+      "median_r": -1.154,
+      "t_stat": -1.5,
+      "profit_factor": 0.79,
+      "total_r": -28.58,
+      "max_drawdown_r": 34.99,
+      "first_half_mean_r": -0.187,
+      "second_half_mean_r": -0.129,
+      "gross_mean_r": 0.071,
+      "gross_t": 0.68,
+      "avg_cost_r": 0.229,
+      "avg_risk_pips": 7.0,
+      "avg_rr": 2.15,
+      "target_rate": 34.3,
+      "exits": {
+       "target": 62,
+       "stop": 108,
+       "time": 11,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.16R after costs, t = -1.50.",
+      "skips": {
+       "target too close": 57,
+       "stop too tight": 76
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 203,
+      "win_rate": 31.0,
+      "mean_r": -0.17,
+      "median_r": -1.122,
+      "t_stat": -1.51,
+      "profit_factor": 0.79,
+      "total_r": -34.57,
+      "max_drawdown_r": 38.38,
+      "first_half_mean_r": -0.229,
+      "second_half_mean_r": -0.112,
+      "gross_mean_r": -0.007,
+      "gross_t": -0.07,
+      "avg_cost_r": 0.163,
+      "avg_risk_pips": 8.1,
+      "avg_rr": 2.74,
+      "target_rate": 27.6,
+      "exits": {
+       "target": 56,
+       "stop": 137,
+       "time": 10,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.17R after costs, t = -1.51.",
+      "skips": {
+       "stop too tight": 58,
+       "target too close": 50
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 109,
+      "win_rate": 41.3,
+      "mean_r": -0.207,
+      "median_r": -1.17,
+      "t_stat": -1.64,
+      "profit_factor": 0.72,
+      "total_r": -22.52,
+      "max_drawdown_r": 23.97,
+      "first_half_mean_r": -0.099,
+      "second_half_mean_r": -0.313,
+      "gross_mean_r": 0.082,
+      "gross_t": 0.65,
+      "avg_cost_r": 0.289,
+      "avg_risk_pips": 6.0,
+      "avg_rr": 1.86,
+      "target_rate": 36.7,
+      "exits": {
+       "target": 40,
+       "stop": 58,
+       "time": 11,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.21R after costs, t = -1.64.",
+      "skips": {
+       "target too close": 59,
+       "stop too tight": 121
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 76,
+      "win_rate": 43.4,
+      "mean_r": -0.155,
+      "median_r": -1.183,
+      "t_stat": -1.09,
+      "profit_factor": 0.77,
+      "total_r": -11.8,
+      "max_drawdown_r": 16.21,
+      "first_half_mean_r": -0.174,
+      "second_half_mean_r": -0.137,
+      "gross_mean_r": 0.072,
+      "gross_t": 0.51,
+      "avg_cost_r": 0.228,
+      "avg_risk_pips": 5.5,
+      "avg_rr": 1.75,
+      "target_rate": 39.5,
+      "exits": {
+       "target": 30,
+       "stop": 41,
+       "time": 5,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.15R after costs, t = -1.09.",
+      "skips": {
+       "target too close": 53,
+       "stop too tight": 107
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 107,
+      "win_rate": 36.4,
+      "mean_r": -0.265,
+      "median_r": -1.239,
+      "t_stat": -1.94,
+      "profit_factor": 0.68,
+      "total_r": -28.34,
+      "max_drawdown_r": 41.45,
+      "first_half_mean_r": -0.17,
+      "second_half_mean_r": -0.358,
+      "gross_mean_r": 0.025,
+      "gross_t": 0.19,
+      "avg_cost_r": 0.29,
+      "avg_risk_pips": 5.9,
+      "avg_rr": 2.01,
+      "target_rate": 32.7,
+      "exits": {
+       "target": 35,
+       "stop": 67,
+       "time": 5,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.27R after costs, t = -1.94.",
+      "skips": {
+       "stop too tight": 127,
+       "target too close": 58
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 63,
+      "win_rate": 47.6,
+      "mean_r": -0.152,
+      "median_r": -0.381,
+      "t_stat": -0.94,
+      "profit_factor": 0.78,
+      "total_r": -9.56,
+      "max_drawdown_r": 10.71,
+      "first_half_mean_r": -0.134,
+      "second_half_mean_r": -0.169,
+      "gross_mean_r": 0.203,
+      "gross_t": 1.25,
+      "avg_cost_r": 0.354,
+      "avg_risk_pips": 5.4,
+      "avg_rr": 1.75,
+      "target_rate": 41.3,
+      "exits": {
+       "target": 26,
+       "stop": 31,
+       "time": 6,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.15R after costs, t = -0.94.",
+      "skips": {
+       "stop too tight": 132,
+       "target too close": 54
+      }
      }
     }
    },
    "single": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 12237,
+     "win_rate": 34.9,
+     "mean_r": -0.22,
+     "median_r": -1.131,
+     "t_stat": -16.87,
+     "profit_factor": 0.71,
+     "total_r": -2690.0,
+     "max_drawdown_r": 2695.87,
+     "first_half_mean_r": -0.204,
+     "second_half_mean_r": -0.235,
+     "gross_mean_r": -0.001,
+     "gross_t": -0.11,
+     "avg_cost_r": 0.218,
+     "avg_risk_pips": 7.4,
+     "avg_rr": 2.55,
+     "target_rate": 24.8,
+     "exits": {
+      "target": 3030,
+      "stop": 7305,
+      "time": 1902,
+      "gap": 0
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.22R after costs, t = -16.87."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1843,
+      "win_rate": 34.9,
+      "mean_r": -0.188,
+      "median_r": -1.114,
+      "t_stat": -5.71,
+      "profit_factor": 0.74,
+      "total_r": -346.45,
+      "max_drawdown_r": 352.85,
+      "first_half_mean_r": -0.208,
+      "second_half_mean_r": -0.168,
+      "gross_mean_r": -0.026,
+      "gross_t": -0.8,
+      "avg_cost_r": 0.162,
+      "avg_risk_pips": 7.2,
+      "avg_rr": 2.48,
+      "target_rate": 24.5,
+      "exits": {
+       "target": 451,
+       "stop": 1108,
+       "time": 284,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.19R after costs, t = -5.71.",
+      "skips": {
+       "stop too tight": 918,
+       "target too close": 430,
+       "trade already open": 470
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2174,
+      "win_rate": 34.8,
+      "mean_r": -0.163,
+      "median_r": -1.146,
+      "t_stat": -4.97,
+      "profit_factor": 0.79,
+      "total_r": -353.53,
+      "max_drawdown_r": 362.88,
+      "first_half_mean_r": -0.17,
+      "second_half_mean_r": -0.155,
+      "gross_mean_r": 0.046,
+      "gross_t": 1.39,
+      "avg_cost_r": 0.208,
+      "avg_risk_pips": 7.9,
+      "avg_rr": 2.71,
+      "target_rate": 25.5,
+      "exits": {
+       "target": 555,
+       "stop": 1334,
+       "time": 285,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.16R after costs, t = -4.97.",
+      "skips": {
+       "trade already open": 538,
+       "stop too tight": 733,
+       "target too close": 359
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2351,
+      "win_rate": 31.9,
+      "mean_r": -0.133,
+      "median_r": -1.102,
+      "t_stat": -4.01,
+      "profit_factor": 0.82,
+      "total_r": -313.53,
+      "max_drawdown_r": 315.54,
+      "first_half_mean_r": -0.148,
+      "second_half_mean_r": -0.119,
+      "gross_mean_r": 0.014,
+      "gross_t": 0.43,
+      "avg_cost_r": 0.148,
+      "avg_risk_pips": 9.5,
+      "avg_rr": 3.22,
+      "target_rate": 22.5,
+      "exits": {
+       "target": 528,
+       "stop": 1508,
+       "time": 315,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.13R after costs, t = -4.01.",
+      "skips": {
+       "stop too tight": 581,
+       "trade already open": 549,
+       "target too close": 331
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1610,
+      "win_rate": 34.2,
+      "mean_r": -0.31,
+      "median_r": -1.19,
+      "t_stat": -9.12,
+      "profit_factor": 0.61,
+      "total_r": -499.1,
+      "max_drawdown_r": 499.1,
+      "first_half_mean_r": -0.219,
+      "second_half_mean_r": -0.401,
+      "gross_mean_r": -0.037,
+      "gross_t": -1.1,
+      "avg_cost_r": 0.273,
+      "avg_risk_pips": 6.6,
+      "avg_rr": 2.3,
+      "target_rate": 24.2,
+      "exits": {
+       "target": 390,
+       "stop": 947,
+       "time": 273,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.31R after costs, t = -9.12.",
+      "skips": {
+       "stop too tight": 1195,
+       "target too close": 450,
+       "trade already open": 418
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1372,
+      "win_rate": 38.7,
+      "mean_r": -0.192,
+      "median_r": -1.139,
+      "t_stat": -5.36,
+      "profit_factor": 0.73,
+      "total_r": -262.76,
+      "max_drawdown_r": 266.49,
+      "first_half_mean_r": -0.184,
+      "second_half_mean_r": -0.199,
+      "gross_mean_r": 0.023,
+      "gross_t": 0.64,
+      "avg_cost_r": 0.214,
+      "avg_risk_pips": 6.2,
+      "avg_rr": 2.18,
+      "target_rate": 25.7,
+      "exits": {
+       "target": 353,
+       "stop": 752,
+       "time": 267,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.19R after costs, t = -5.36.",
+      "skips": {
+       "trade already open": 342,
+       "stop too tight": 1346,
+       "target too close": 429
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1707,
+      "win_rate": 34.0,
+      "mean_r": -0.317,
+      "median_r": -1.18,
+      "t_stat": -9.52,
+      "profit_factor": 0.6,
+      "total_r": -541.54,
+      "max_drawdown_r": 549.37,
+      "first_half_mean_r": -0.258,
+      "second_half_mean_r": -0.377,
+      "gross_mean_r": -0.052,
+      "gross_t": -1.57,
+      "avg_cost_r": 0.265,
+      "avg_risk_pips": 7.0,
+      "avg_rr": 2.4,
+      "target_rate": 25.1,
+      "exits": {
+       "target": 429,
+       "stop": 1019,
+       "time": 259,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.32R after costs, t = -9.52.",
+      "skips": {
+       "stop too tight": 1157,
+       "trade already open": 428,
+       "target too close": 456
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1180,
+      "win_rate": 38.3,
+      "mean_r": -0.316,
+      "median_r": -1.213,
+      "t_stat": -8.64,
+      "profit_factor": 0.58,
+      "total_r": -373.1,
+      "max_drawdown_r": 374.77,
+      "first_half_mean_r": -0.346,
+      "second_half_mean_r": -0.286,
+      "gross_mean_r": 0.015,
+      "gross_t": 0.4,
+      "avg_cost_r": 0.331,
+      "avg_risk_pips": 5.9,
+      "avg_rr": 2.05,
+      "target_rate": 27.5,
+      "exits": {
+       "target": 324,
+       "stop": 637,
+       "time": 219,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.32R after costs, t = -8.64.",
+      "skips": {
+       "stop too tight": 1532,
+       "target too close": 438,
+       "trade already open": 321
+      }
      }
     }
    }
@@ -356,103 +2021,488 @@
   "Min stop 2 pips": {
    "double": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 1556,
+     "win_rate": 33.7,
+     "mean_r": -0.342,
+     "median_r": -1.2,
+     "t_stat": -9.15,
+     "profit_factor": 0.6,
+     "total_r": -531.71,
+     "max_drawdown_r": 541.88,
+     "first_half_mean_r": -0.339,
+     "second_half_mean_r": -0.345,
+     "gross_mean_r": 0.006,
+     "gross_t": 0.17,
+     "avg_cost_r": 0.348,
+     "avg_risk_pips": 5.0,
+     "avg_rr": 2.62,
+     "target_rate": 26.0,
+     "exits": {
+      "target": 404,
+      "stop": 960,
+      "time": 192,
+      "gap": 0
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.34R after costs, t = -9.15."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 241,
+      "win_rate": 32.0,
+      "mean_r": -0.332,
+      "median_r": -1.179,
+      "t_stat": -3.69,
+      "profit_factor": 0.6,
+      "total_r": -79.94,
+      "max_drawdown_r": 82.71,
+      "first_half_mean_r": -0.346,
+      "second_half_mean_r": -0.318,
+      "gross_mean_r": -0.077,
+      "gross_t": -0.86,
+      "avg_cost_r": 0.255,
+      "avg_risk_pips": 4.7,
+      "avg_rr": 2.63,
+      "target_rate": 23.7,
+      "exits": {
+       "target": 57,
+       "stop": 154,
+       "time": 30,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.33R after costs, t = -3.69.",
+      "skips": {
+       "target too close": 59,
+       "stop too tight": 6
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 253,
+      "win_rate": 34.8,
+      "mean_r": -0.27,
+      "median_r": -1.189,
+      "t_stat": -2.78,
+      "profit_factor": 0.68,
+      "total_r": -68.31,
+      "max_drawdown_r": 74.84,
+      "first_half_mean_r": -0.288,
+      "second_half_mean_r": -0.252,
+      "gross_mean_r": 0.035,
+      "gross_t": 0.36,
+      "avg_cost_r": 0.305,
+      "avg_risk_pips": 5.8,
+      "avg_rr": 2.84,
+      "target_rate": 25.7,
+      "exits": {
+       "target": 65,
+       "stop": 155,
+       "time": 33,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.27R after costs, t = -2.78.",
+      "skips": {
+       "target too close": 57,
+       "stop too tight": 4
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 260,
+      "win_rate": 28.5,
+      "mean_r": -0.257,
+      "median_r": -1.138,
+      "t_stat": -2.63,
+      "profit_factor": 0.69,
+      "total_r": -66.91,
+      "max_drawdown_r": 73.16,
+      "first_half_mean_r": -0.323,
+      "second_half_mean_r": -0.192,
+      "gross_mean_r": -0.051,
+      "gross_t": -0.52,
+      "avg_cost_r": 0.206,
+      "avg_risk_pips": 7.0,
+      "avg_rr": 3.2,
+      "target_rate": 22.3,
+      "exits": {
+       "target": 58,
+       "stop": 176,
+       "time": 26,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.26R after costs, t = -2.63.",
+      "skips": {
+       "target too close": 50,
+       "stop too tight": 1
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 222,
+      "win_rate": 33.3,
+      "mean_r": -0.423,
+      "median_r": -1.296,
+      "t_stat": -4.46,
+      "profit_factor": 0.53,
+      "total_r": -93.82,
+      "max_drawdown_r": 97.72,
+      "first_half_mean_r": -0.426,
+      "second_half_mean_r": -0.419,
+      "gross_mean_r": 0.001,
+      "gross_t": 0.02,
+      "avg_cost_r": 0.424,
+      "avg_risk_pips": 4.5,
+      "avg_rr": 2.35,
+      "target_rate": 28.4,
+      "exits": {
+       "target": 63,
+       "stop": 135,
+       "time": 24,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.42R after costs, t = -4.46.",
+      "skips": {
+       "target too close": 61,
+       "stop too tight": 6
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 172,
+      "win_rate": 36.0,
+      "mean_r": -0.304,
+      "median_r": -1.235,
+      "t_stat": -2.69,
+      "profit_factor": 0.64,
+      "total_r": -52.23,
+      "max_drawdown_r": 58.61,
+      "first_half_mean_r": -0.241,
+      "second_half_mean_r": -0.366,
+      "gross_mean_r": 0.042,
+      "gross_t": 0.37,
+      "avg_cost_r": 0.345,
+      "avg_risk_pips": 4.0,
+      "avg_rr": 2.29,
+      "target_rate": 28.5,
+      "exits": {
+       "target": 49,
+       "stop": 104,
+       "time": 19,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.30R after costs, t = -2.69.",
+      "skips": {
+       "target too close": 56,
+       "stop too tight": 8
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 227,
+      "win_rate": 33.5,
+      "mean_r": -0.458,
+      "median_r": -1.32,
+      "t_stat": -4.79,
+      "profit_factor": 0.51,
+      "total_r": -103.92,
+      "max_drawdown_r": 107.66,
+      "first_half_mean_r": -0.301,
+      "second_half_mean_r": -0.614,
+      "gross_mean_r": -0.025,
+      "gross_t": -0.27,
+      "avg_cost_r": 0.433,
+      "avg_risk_pips": 4.4,
+      "avg_rr": 2.52,
+      "target_rate": 26.0,
+      "exits": {
+       "target": 59,
+       "stop": 145,
+       "time": 23,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.46R after costs, t = -4.79.",
+      "skips": {
+       "target too close": 61,
+       "stop too tight": 4
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 181,
+      "win_rate": 40.3,
+      "mean_r": -0.368,
+      "median_r": -1.234,
+      "t_stat": -3.46,
+      "profit_factor": 0.57,
+      "total_r": -66.6,
+      "max_drawdown_r": 70.41,
+      "first_half_mean_r": -0.398,
+      "second_half_mean_r": -0.338,
+      "gross_mean_r": 0.172,
+      "gross_t": 1.62,
+      "avg_cost_r": 0.54,
+      "avg_risk_pips": 3.8,
+      "avg_rr": 2.19,
+      "target_rate": 29.3,
+      "exits": {
+       "target": 53,
+       "stop": 91,
+       "time": 37,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.37R after costs, t = -3.46.",
+      "skips": {
+       "target too close": 59,
+       "stop too tight": 9
+      }
      }
     }
    },
    "single": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 19898,
+     "win_rate": 33.3,
+     "mean_r": -0.322,
+     "median_r": -1.147,
+     "t_stat": -31.16,
+     "profit_factor": 0.6,
+     "total_r": -6397.82,
+     "max_drawdown_r": 6402.6,
+     "first_half_mean_r": -0.296,
+     "second_half_mean_r": -0.347,
+     "gross_mean_r": -0.004,
+     "gross_t": -0.42,
+     "avg_cost_r": 0.317,
+     "avg_risk_pips": 5.8,
+     "avg_rr": 3.1,
+     "target_rate": 16.4,
+     "exits": {
+      "target": 3262,
+      "stop": 11244,
+      "time": 5392,
+      "gap": 0
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.32R after costs, t = -31.16."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2863,
+      "win_rate": 34.8,
+      "mean_r": -0.208,
+      "median_r": -1.123,
+      "t_stat": -7.54,
+      "profit_factor": 0.72,
+      "total_r": -594.66,
+      "max_drawdown_r": 597.97,
+      "first_half_mean_r": -0.193,
+      "second_half_mean_r": -0.222,
+      "gross_mean_r": 0.013,
+      "gross_t": 0.46,
+      "avg_cost_r": 0.22,
+      "avg_risk_pips": 5.8,
+      "avg_rr": 3.05,
+      "target_rate": 17.0,
+      "exits": {
+       "target": 487,
+       "stop": 1614,
+       "time": 762,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.21R after costs, t = -7.54.",
+      "skips": {
+       "target too close": 447,
+       "trade already open": 311,
+       "stop too tight": 40
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 3026,
+      "win_rate": 33.3,
+      "mean_r": -0.263,
+      "median_r": -1.161,
+      "t_stat": -9.29,
+      "profit_factor": 0.67,
+      "total_r": -795.76,
+      "max_drawdown_r": 796.81,
+      "first_half_mean_r": -0.262,
+      "second_half_mean_r": -0.264,
+      "gross_mean_r": 0.011,
+      "gross_t": 0.39,
+      "avg_cost_r": 0.274,
+      "avg_risk_pips": 6.7,
+      "avg_rr": 3.41,
+      "target_rate": 16.3,
+      "exits": {
+       "target": 493,
+       "stop": 1786,
+       "time": 747,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.26R after costs, t = -9.29.",
+      "skips": {
+       "trade already open": 367,
+       "target too close": 382,
+       "stop too tight": 29
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 3072,
+      "win_rate": 32.6,
+      "mean_r": -0.199,
+      "median_r": -1.105,
+      "t_stat": -7.0,
+      "profit_factor": 0.74,
+      "total_r": -610.94,
+      "max_drawdown_r": 614.0,
+      "first_half_mean_r": -0.182,
+      "second_half_mean_r": -0.216,
+      "gross_mean_r": -0.007,
+      "gross_t": -0.25,
+      "avg_cost_r": 0.192,
+      "avg_risk_pips": 8.3,
+      "avg_rr": 3.82,
+      "target_rate": 14.8,
+      "exits": {
+       "target": 455,
+       "stop": 1861,
+       "time": 756,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.20R after costs, t = -7.00.",
+      "skips": {
+       "trade already open": 368,
+       "target too close": 349,
+       "stop too tight": 23
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2787,
+      "win_rate": 32.8,
+      "mean_r": -0.403,
+      "median_r": -1.222,
+      "t_stat": -15.08,
+      "profit_factor": 0.53,
+      "total_r": -1123.87,
+      "max_drawdown_r": 1123.87,
+      "first_half_mean_r": -0.367,
+      "second_half_mean_r": -0.44,
+      "gross_mean_r": -0.019,
+      "gross_t": -0.71,
+      "avg_cost_r": 0.384,
+      "avg_risk_pips": 5.2,
+      "avg_rr": 2.97,
+      "target_rate": 16.3,
+      "exits": {
+       "target": 454,
+       "stop": 1572,
+       "time": 761,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.40R after costs, t = -15.08.",
+      "skips": {
+       "stop too tight": 67,
+       "target too close": 459,
+       "trade already open": 360
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2661,
+      "win_rate": 34.0,
+      "mean_r": -0.334,
+      "median_r": -1.16,
+      "t_stat": -13.03,
+      "profit_factor": 0.57,
+      "total_r": -888.92,
+      "max_drawdown_r": 891.58,
+      "first_half_mean_r": -0.3,
+      "second_half_mean_r": -0.368,
+      "gross_mean_r": -0.024,
+      "gross_t": -0.92,
+      "avg_cost_r": 0.311,
+      "avg_risk_pips": 4.7,
+      "avg_rr": 2.73,
+      "target_rate": 16.3,
+      "exits": {
+       "target": 433,
+       "stop": 1425,
+       "time": 803,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.33R after costs, t = -13.03.",
+      "skips": {
+       "trade already open": 298,
+       "target too close": 452,
+       "stop too tight": 78
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2881,
+      "win_rate": 32.4,
+      "mean_r": -0.388,
+      "median_r": -1.205,
+      "t_stat": -14.56,
+      "profit_factor": 0.54,
+      "total_r": -1117.76,
+      "max_drawdown_r": 1119.61,
+      "first_half_mean_r": -0.364,
+      "second_half_mean_r": -0.412,
+      "gross_mean_r": -0.012,
+      "gross_t": -0.45,
+      "avg_cost_r": 0.376,
+      "avg_risk_pips": 5.4,
+      "avg_rr": 2.98,
+      "target_rate": 16.9,
+      "exits": {
+       "target": 488,
+       "stop": 1616,
+       "time": 777,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.39R after costs, t = -14.56.",
+      "skips": {
+       "trade already open": 346,
+       "target too close": 477,
+       "stop too tight": 44
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2608,
+      "win_rate": 33.2,
+      "mean_r": -0.485,
+      "median_r": -1.247,
+      "t_stat": -18.45,
+      "profit_factor": 0.45,
+      "total_r": -1265.92,
+      "max_drawdown_r": 1266.87,
+      "first_half_mean_r": -0.439,
+      "second_half_mean_r": -0.532,
+      "gross_mean_r": 0.006,
+      "gross_t": 0.25,
+      "avg_cost_r": 0.492,
+      "avg_risk_pips": 4.3,
+      "avg_rr": 2.63,
+      "target_rate": 17.3,
+      "exits": {
+       "target": 452,
+       "stop": 1370,
+       "time": 786,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.48R after costs, t = -18.45.",
+      "skips": {
+       "target too close": 476,
+       "trade already open": 317,
+       "stop too tight": 70
+      }
      }
     }
    }
@@ -460,103 +2510,488 @@
   "Min stop 8 pips": {
    "double": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 190,
+     "win_rate": 41.6,
+     "mean_r": -0.055,
+     "median_r": -0.687,
+     "t_stat": -0.61,
+     "profit_factor": 0.9,
+     "total_r": -10.46,
+     "max_drawdown_r": 18.76,
+     "first_half_mean_r": 0.065,
+     "second_half_mean_r": -0.175,
+     "gross_mean_r": 0.068,
+     "gross_t": 0.75,
+     "avg_cost_r": 0.123,
+     "avg_risk_pips": 11.0,
+     "avg_rr": 1.82,
+     "target_rate": 25.3,
+     "exits": {
+      "target": 48,
+      "stop": 94,
+      "time": 48,
+      "gap": 0
+     },
+     "verdict": "no_edge",
+     "verdict_reason": "Mean -0.06R after costs, t = -0.61."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
+      "n": 23,
+      "win_rate": 47.8,
+      "mean_r": 0.101,
+      "median_r": -0.171,
+      "t_stat": 0.35,
+      "profit_factor": 1.19,
+      "total_r": 2.33,
+      "max_drawdown_r": 3.6,
+      "first_half_mean_r": 0.259,
+      "second_half_mean_r": -0.043,
+      "gross_mean_r": 0.204,
+      "gross_t": 0.7,
+      "avg_cost_r": 0.102,
+      "avg_risk_pips": 10.2,
+      "avg_rr": 1.84,
+      "target_rate": 21.7,
+      "exits": {
+       "target": 5,
+       "stop": 11,
+       "time": 7,
+       "gap": 0
+      },
       "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "verdict_reason": "23 trades; needs 30.",
+      "skips": {
+       "stop too tight": 255,
+       "target too close": 28
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 47,
+      "win_rate": 44.7,
+      "mean_r": -0.043,
+      "median_r": -0.292,
+      "t_stat": -0.25,
+      "profit_factor": 0.92,
+      "total_r": -2.01,
+      "max_drawdown_r": 10.15,
+      "first_half_mean_r": 0.183,
+      "second_half_mean_r": -0.259,
+      "gross_mean_r": 0.093,
+      "gross_t": 0.55,
+      "avg_cost_r": 0.136,
+      "avg_risk_pips": 10.9,
+      "avg_rr": 1.63,
+      "target_rate": 23.4,
+      "exits": {
+       "target": 11,
+       "stop": 19,
+       "time": 17,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.04R after costs, t = -0.25.",
+      "skips": {
+       "stop too tight": 221,
+       "target too close": 46
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 82,
+      "win_rate": 34.1,
+      "mean_r": -0.105,
+      "median_r": -1.076,
+      "t_stat": -0.72,
+      "profit_factor": 0.84,
+      "total_r": -8.59,
+      "max_drawdown_r": 16.09,
+      "first_half_mean_r": -0.024,
+      "second_half_mean_r": -0.186,
+      "gross_mean_r": -0.004,
+      "gross_t": -0.02,
+      "avg_cost_r": 0.101,
+      "avg_risk_pips": 11.8,
+      "avg_rr": 1.96,
+      "target_rate": 25.6,
+      "exits": {
+       "target": 21,
+       "stop": 47,
+       "time": 14,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.10R after costs, t = -0.72.",
+      "skips": {
+       "stop too tight": 185,
+       "target too close": 44
+      }
      },
      "USDCHF": {
-      "n": 0,
+      "n": 15,
+      "win_rate": 53.3,
+      "mean_r": 0.157,
+      "median_r": 0.705,
+      "t_stat": 0.5,
+      "profit_factor": 1.33,
+      "total_r": 2.36,
+      "max_drawdown_r": 2.5,
+      "first_half_mean_r": -0.036,
+      "second_half_mean_r": 0.326,
+      "gross_mean_r": 0.321,
+      "gross_t": 1.01,
+      "avg_cost_r": 0.164,
+      "avg_risk_pips": 10.0,
+      "avg_rr": 1.6,
+      "target_rate": 40.0,
+      "exits": {
+       "target": 6,
+       "stop": 6,
+       "time": 3,
+       "gap": 0
+      },
       "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "verdict_reason": "15 trades; needs 30.",
+      "skips": {
+       "stop too tight": 246,
+       "target too close": 28
+      }
      },
      "AUDUSD": {
-      "n": 0,
+      "n": 3,
+      "win_rate": 66.7,
+      "mean_r": 0.08,
+      "median_r": 0.0,
+      "t_stat": 0.11,
+      "profit_factor": 1.21,
+      "total_r": 0.24,
+      "max_drawdown_r": 1.15,
+      "first_half_mean_r": -1.15,
+      "second_half_mean_r": 0.696,
+      "gross_mean_r": 0.217,
+      "gross_t": 0.3,
+      "avg_cost_r": 0.137,
+      "avg_risk_pips": 8.8,
+      "avg_rr": 1.85,
+      "target_rate": 33.3,
+      "exits": {
+       "target": 1,
+       "stop": 1,
+       "time": 1,
+       "gap": 0
+      },
       "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "verdict_reason": "3 trades; needs 30.",
+      "skips": {
+       "stop too tight": 212,
+       "target too close": 21
+      }
      },
      "USDCAD": {
-      "n": 0,
+      "n": 16,
+      "win_rate": 50.0,
+      "mean_r": -0.168,
+      "median_r": -0.471,
+      "t_stat": -0.61,
+      "profit_factor": 0.71,
+      "total_r": -2.69,
+      "max_drawdown_r": 4.36,
+      "first_half_mean_r": -0.106,
+      "second_half_mean_r": -0.231,
+      "gross_mean_r": 0.003,
+      "gross_t": 0.01,
+      "avg_cost_r": 0.171,
+      "avg_risk_pips": 9.6,
+      "avg_rr": 1.81,
+      "target_rate": 25.0,
+      "exits": {
+       "target": 4,
+       "stop": 8,
+       "time": 4,
+       "gap": 0
+      },
       "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "verdict_reason": "16 trades; needs 30.",
+      "skips": {
+       "stop too tight": 246,
+       "target too close": 30
+      }
      },
      "NZDUSD": {
-      "n": 0,
+      "n": 4,
+      "win_rate": 25.0,
+      "mean_r": -0.525,
+      "median_r": -0.617,
+      "t_stat": -1.36,
+      "profit_factor": 0.13,
+      "total_r": -2.1,
+      "max_drawdown_r": 2.42,
+      "first_half_mean_r": 0.131,
+      "second_half_mean_r": -1.182,
+      "gross_mean_r": -0.338,
+      "gross_t": -0.86,
+      "avg_cost_r": 0.187,
+      "avg_risk_pips": 9.7,
+      "avg_rr": 1.77,
+      "target_rate": 0.0,
+      "exits": {
+       "target": 0,
+       "stop": 2,
+       "time": 2,
+       "gap": 0
+      },
       "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "verdict_reason": "4 trades; needs 30.",
+      "skips": {
+       "stop too tight": 230,
+       "target too close": 15
+      }
      }
     }
    },
    "single": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 3785,
+     "win_rate": 40.4,
+     "mean_r": -0.128,
+     "median_r": -0.4,
+     "t_stat": -7.17,
+     "profit_factor": 0.76,
+     "total_r": -485.58,
+     "max_drawdown_r": 495.42,
+     "first_half_mean_r": -0.134,
+     "second_half_mean_r": -0.122,
+     "gross_mean_r": -0.008,
+     "gross_t": -0.45,
+     "avg_cost_r": 0.12,
+     "avg_risk_pips": 12.0,
+     "avg_rr": 2.14,
+     "target_rate": 15.9,
+     "exits": {
+      "target": 601,
+      "stop": 1609,
+      "time": 1575,
+      "gap": 0
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.13R after costs, t = -7.17."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 518,
+      "win_rate": 44.4,
+      "mean_r": -0.079,
+      "median_r": -0.175,
+      "t_stat": -1.76,
+      "profit_factor": 0.83,
+      "total_r": -41.0,
+      "max_drawdown_r": 54.63,
+      "first_half_mean_r": -0.109,
+      "second_half_mean_r": -0.05,
+      "gross_mean_r": 0.014,
+      "gross_t": 0.31,
+      "avg_cost_r": 0.093,
+      "avg_risk_pips": 11.6,
+      "avg_rr": 2.0,
+      "target_rate": 15.4,
+      "exits": {
+       "target": 80,
+       "stop": 194,
+       "time": 244,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.08R after costs, t = -1.76.",
+      "skips": {
+       "stop too tight": 2739,
+       "target too close": 303,
+       "trade already open": 101
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 861,
+      "win_rate": 41.2,
+      "mean_r": -0.131,
+      "median_r": -0.398,
+      "t_stat": -3.51,
+      "profit_factor": 0.76,
+      "total_r": -113.03,
+      "max_drawdown_r": 115.15,
+      "first_half_mean_r": -0.138,
+      "second_half_mean_r": -0.125,
+      "gross_mean_r": -0.001,
+      "gross_t": -0.02,
+      "avg_cost_r": 0.131,
+      "avg_risk_pips": 11.6,
+      "avg_rr": 2.03,
+      "target_rate": 15.8,
+      "exits": {
+       "target": 136,
+       "stop": 371,
+       "time": 354,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.13R after costs, t = -3.51.",
+      "skips": {
+       "stop too tight": 2444,
+       "trade already open": 159,
+       "target too close": 340
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1218,
+      "win_rate": 38.8,
+      "mean_r": -0.114,
+      "median_r": -1.022,
+      "t_stat": -3.26,
+      "profit_factor": 0.81,
+      "total_r": -138.96,
+      "max_drawdown_r": 141.91,
+      "first_half_mean_r": -0.124,
+      "second_half_mean_r": -0.104,
+      "gross_mean_r": -0.02,
+      "gross_t": -0.58,
+      "avg_cost_r": 0.094,
+      "avg_risk_pips": 13.5,
+      "avg_rr": 2.51,
+      "target_rate": 16.7,
+      "exits": {
+       "target": 204,
+       "stop": 609,
+       "time": 405,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.11R after costs, t = -3.26.",
+      "skips": {
+       "stop too tight": 2076,
+       "trade already open": 188,
+       "target too close": 330
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 371,
+      "win_rate": 38.8,
+      "mean_r": -0.188,
+      "median_r": -0.344,
+      "t_stat": -3.75,
+      "profit_factor": 0.64,
+      "total_r": -69.68,
+      "max_drawdown_r": 69.68,
+      "first_half_mean_r": -0.077,
+      "second_half_mean_r": -0.298,
+      "gross_mean_r": -0.032,
+      "gross_t": -0.63,
+      "avg_cost_r": 0.156,
+      "avg_risk_pips": 10.9,
+      "avg_rr": 1.94,
+      "target_rate": 13.7,
+      "exits": {
+       "target": 51,
+       "stop": 131,
+       "time": 189,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.19R after costs, t = -3.75.",
+      "skips": {
+       "stop too tight": 2964,
+       "target too close": 262,
+       "trade already open": 76
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 222,
+      "win_rate": 40.1,
+      "mean_r": -0.121,
+      "median_r": -0.291,
+      "t_stat": -1.75,
+      "profit_factor": 0.75,
+      "total_r": -26.82,
+      "max_drawdown_r": 29.37,
+      "first_half_mean_r": -0.036,
+      "second_half_mean_r": -0.206,
+      "gross_mean_r": 0.0,
+      "gross_t": 0.0,
+      "avg_cost_r": 0.121,
+      "avg_risk_pips": 10.5,
+      "avg_rr": 1.84,
+      "target_rate": 14.4,
+      "exits": {
+       "target": 32,
+       "stop": 78,
+       "time": 112,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.12R after costs, t = -1.75.",
+      "skips": {
+       "stop too tight": 3038,
+       "target too close": 194,
+       "trade already open": 35
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 457,
+      "win_rate": 40.5,
+      "mean_r": -0.147,
+      "median_r": -0.324,
+      "t_stat": -3.01,
+      "profit_factor": 0.72,
+      "total_r": -67.0,
+      "max_drawdown_r": 83.96,
+      "first_half_mean_r": -0.23,
+      "second_half_mean_r": -0.063,
+      "gross_mean_r": 0.006,
+      "gross_t": 0.13,
+      "avg_cost_r": 0.153,
+      "avg_risk_pips": 11.2,
+      "avg_rr": 1.93,
+      "target_rate": 17.5,
+      "exits": {
+       "target": 80,
+       "stop": 178,
+       "time": 199,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.15R after costs, t = -3.01.",
+      "skips": {
+       "stop too tight": 2952,
+       "trade already open": 75,
+       "target too close": 264
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 138,
+      "win_rate": 39.1,
+      "mean_r": -0.211,
+      "median_r": -0.428,
+      "t_stat": -2.57,
+      "profit_factor": 0.61,
+      "total_r": -29.08,
+      "max_drawdown_r": 31.32,
+      "first_half_mean_r": -0.227,
+      "second_half_mean_r": -0.195,
+      "gross_mean_r": -0.026,
+      "gross_t": -0.32,
+      "avg_cost_r": 0.185,
+      "avg_risk_pips": 10.2,
+      "avg_rr": 1.82,
+      "target_rate": 13.0,
+      "exits": {
+       "target": 18,
+       "stop": 48,
+       "time": 72,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.21R after costs, t = -2.57.",
+      "skips": {
+       "stop too tight": 3133,
+       "target too close": 170,
+       "trade already open": 30
+      }
      }
     }
    }
@@ -564,103 +2999,489 @@
   "Sweep threshold 0": {
    "double": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 1023,
+     "win_rate": 37.0,
+     "mean_r": -0.223,
+     "median_r": -1.136,
+     "t_stat": -5.37,
+     "profit_factor": 0.69,
+     "total_r": -228.04,
+     "max_drawdown_r": 236.75,
+     "first_half_mean_r": -0.215,
+     "second_half_mean_r": -0.231,
+     "gross_mean_r": 0.01,
+     "gross_t": 0.25,
+     "avg_cost_r": 0.233,
+     "avg_risk_pips": 6.5,
+     "avg_rr": 2.15,
+     "target_rate": 27.9,
+     "exits": {
+      "target": 285,
+      "stop": 580,
+      "time": 158,
+      "gap": 0
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.22R after costs, t = -5.37."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 159,
+      "win_rate": 35.2,
+      "mean_r": -0.232,
+      "median_r": -1.13,
+      "t_stat": -2.23,
+      "profit_factor": 0.68,
+      "total_r": -36.95,
+      "max_drawdown_r": 43.55,
+      "first_half_mean_r": -0.333,
+      "second_half_mean_r": -0.133,
+      "gross_mean_r": -0.048,
+      "gross_t": -0.46,
+      "avg_cost_r": 0.184,
+      "avg_risk_pips": 5.9,
+      "avg_rr": 2.02,
+      "target_rate": 25.2,
+      "exits": {
+       "target": 40,
+       "stop": 93,
+       "time": 26,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.23R after costs, t = -2.23.",
+      "skips": {
+       "target too close": 56,
+       "stop too tight": 213
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 204,
+      "win_rate": 39.7,
+      "mean_r": -0.157,
+      "median_r": -1.143,
+      "t_stat": -1.61,
+      "profit_factor": 0.78,
+      "total_r": -32.09,
+      "max_drawdown_r": 41.09,
+      "first_half_mean_r": -0.188,
+      "second_half_mean_r": -0.127,
+      "gross_mean_r": 0.073,
+      "gross_t": 0.75,
+      "avg_cost_r": 0.23,
+      "avg_risk_pips": 6.9,
+      "avg_rr": 2.17,
+      "target_rate": 29.9,
+      "exits": {
+       "target": 61,
+       "stop": 115,
+       "time": 28,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.16R after costs, t = -1.61.",
+      "skips": {
+       "target too close": 56,
+       "stop too tight": 143
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 230,
+      "win_rate": 29.6,
+      "mean_r": -0.246,
+      "median_r": -1.131,
+      "t_stat": -2.56,
+      "profit_factor": 0.69,
+      "total_r": -56.66,
+      "max_drawdown_r": 59.07,
+      "first_half_mean_r": -0.23,
+      "second_half_mean_r": -0.263,
+      "gross_mean_r": -0.076,
+      "gross_t": -0.79,
+      "avg_cost_r": 0.17,
+      "avg_risk_pips": 7.7,
+      "avg_rr": 2.76,
+      "target_rate": 21.3,
+      "exits": {
+       "target": 49,
+       "stop": 151,
+       "time": 30,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.25R after costs, t = -2.56.",
+      "skips": {
+       "stop too tight": 113,
+       "target too close": 59
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 128,
+      "win_rate": 46.1,
+      "mean_r": -0.066,
+      "median_r": -0.199,
+      "t_stat": -0.59,
+      "profit_factor": 0.89,
+      "total_r": -8.4,
+      "max_drawdown_r": 16.37,
+      "first_half_mean_r": 0.053,
+      "second_half_mean_r": -0.184,
+      "gross_mean_r": 0.224,
+      "gross_t": 2.01,
+      "avg_cost_r": 0.289,
+      "avg_risk_pips": 6.0,
+      "avg_rr": 1.82,
+      "target_rate": 37.5,
+      "exits": {
+       "target": 48,
+       "stop": 59,
+       "time": 21,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.07R after costs, t = -0.59.",
+      "skips": {
+       "stop too tight": 240,
+       "target too close": 78
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 101,
+      "win_rate": 37.6,
+      "mean_r": -0.313,
+      "median_r": -1.185,
+      "t_stat": -2.74,
+      "profit_factor": 0.57,
+      "total_r": -31.64,
+      "max_drawdown_r": 34.74,
+      "first_half_mean_r": -0.271,
+      "second_half_mean_r": -0.355,
+      "gross_mean_r": -0.086,
+      "gross_t": -0.75,
+      "avg_cost_r": 0.228,
+      "avg_risk_pips": 5.5,
+      "avg_rr": 1.79,
+      "target_rate": 30.7,
+      "exits": {
+       "target": 31,
+       "stop": 56,
+       "time": 14,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.31R after costs, t = -2.74.",
+      "skips": {
+       "stop too tight": 255,
+       "target too close": 63
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 123,
+      "win_rate": 37.4,
+      "mean_r": -0.276,
+      "median_r": -1.198,
+      "t_stat": -2.36,
+      "profit_factor": 0.63,
+      "total_r": -33.94,
+      "max_drawdown_r": 40.26,
+      "first_half_mean_r": -0.197,
+      "second_half_mean_r": -0.354,
+      "gross_mean_r": 0.015,
+      "gross_t": 0.13,
+      "avg_cost_r": 0.291,
+      "avg_risk_pips": 6.0,
+      "avg_rr": 2.04,
+      "target_rate": 26.0,
+      "exits": {
+       "target": 32,
+       "stop": 68,
+       "time": 23,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.28R after costs, t = -2.36.",
+      "skips": {
+       "stop too tight": 268,
+       "target too close": 73
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 78,
+      "win_rate": 38.5,
+      "mean_r": -0.364,
+      "median_r": -0.928,
+      "t_stat": -2.83,
+      "profit_factor": 0.5,
+      "total_r": -28.36,
+      "max_drawdown_r": 29.32,
+      "first_half_mean_r": -0.478,
+      "second_half_mean_r": -0.249,
+      "gross_mean_r": -0.01,
+      "gross_t": -0.08,
+      "avg_cost_r": 0.353,
+      "avg_risk_pips": 5.4,
+      "avg_rr": 1.67,
+      "target_rate": 30.8,
+      "exits": {
+       "target": 24,
+       "stop": 38,
+       "time": 16,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.36R after costs, t = -2.83.",
+      "skips": {
+       "target too close": 66,
+       "stop too tight": 296,
+       "trade already open": 1
+      }
      }
     }
    },
    "single": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 12282,
+     "win_rate": 36.0,
+     "mean_r": -0.234,
+     "median_r": -1.084,
+     "t_stat": -20.02,
+     "profit_factor": 0.66,
+     "total_r": -2868.1,
+     "max_drawdown_r": 2872.88,
+     "first_half_mean_r": -0.215,
+     "second_half_mean_r": -0.252,
+     "gross_mean_r": -0.014,
+     "gross_t": -1.17,
+     "avg_cost_r": 0.22,
+     "avg_risk_pips": 7.4,
+     "avg_rr": 2.59,
+     "target_rate": 17.4,
+     "exits": {
+      "target": 2142,
+      "stop": 6393,
+      "time": 3747,
+      "gap": 0
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.23R after costs, t = -20.02."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1837,
+      "win_rate": 36.6,
+      "mean_r": -0.202,
+      "median_r": -1.082,
+      "t_stat": -6.84,
+      "profit_factor": 0.69,
+      "total_r": -371.86,
+      "max_drawdown_r": 376.43,
+      "first_half_mean_r": -0.225,
+      "second_half_mean_r": -0.18,
+      "gross_mean_r": -0.039,
+      "gross_t": -1.32,
+      "avg_cost_r": 0.164,
+      "avg_risk_pips": 7.1,
+      "avg_rr": 2.52,
+      "target_rate": 16.9,
+      "exits": {
+       "target": 310,
+       "stop": 966,
+       "time": 561,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.20R after costs, t = -6.84.",
+      "skips": {
+       "stop too tight": 1551,
+       "trade already open": 283,
+       "target too close": 436
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2247,
+      "win_rate": 37.2,
+      "mean_r": -0.184,
+      "median_r": -1.117,
+      "t_stat": -6.4,
+      "profit_factor": 0.73,
+      "total_r": -413.93,
+      "max_drawdown_r": 429.38,
+      "first_half_mean_r": -0.183,
+      "second_half_mean_r": -0.186,
+      "gross_mean_r": 0.028,
+      "gross_t": 0.96,
+      "avg_cost_r": 0.212,
+      "avg_risk_pips": 7.8,
+      "avg_rr": 2.71,
+      "target_rate": 18.2,
+      "exits": {
+       "target": 409,
+       "stop": 1206,
+       "time": 632,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.18R after costs, t = -6.40.",
+      "skips": {
+       "trade already open": 378,
+       "stop too tight": 1149,
+       "target too close": 359
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2457,
+      "win_rate": 34.1,
+      "mean_r": -0.182,
+      "median_r": -1.087,
+      "t_stat": -6.29,
+      "profit_factor": 0.74,
+      "total_r": -448.33,
+      "max_drawdown_r": 452.85,
+      "first_half_mean_r": -0.178,
+      "second_half_mean_r": -0.186,
+      "gross_mean_r": -0.032,
+      "gross_t": -1.12,
+      "avg_cost_r": 0.15,
+      "avg_risk_pips": 9.4,
+      "avg_rr": 3.24,
+      "target_rate": 15.3,
+      "exits": {
+       "target": 377,
+       "stop": 1435,
+       "time": 645,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.18R after costs, t = -6.29.",
+      "skips": {
+       "stop too tight": 934,
+       "trade already open": 368,
+       "target too close": 323
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1627,
+      "win_rate": 36.0,
+      "mean_r": -0.302,
+      "median_r": -1.102,
+      "t_stat": -10.02,
+      "profit_factor": 0.57,
+      "total_r": -490.71,
+      "max_drawdown_r": 491.73,
+      "first_half_mean_r": -0.204,
+      "second_half_mean_r": -0.399,
+      "gross_mean_r": -0.025,
+      "gross_t": -0.84,
+      "avg_cost_r": 0.276,
+      "avg_risk_pips": 6.5,
+      "avg_rr": 2.33,
+      "target_rate": 18.6,
+      "exits": {
+       "target": 303,
+       "stop": 813,
+       "time": 511,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.30R after costs, t = -10.02.",
+      "skips": {
+       "stop too tight": 1838,
+       "target too close": 430,
+       "trade already open": 281
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1320,
+      "win_rate": 38.2,
+      "mean_r": -0.214,
+      "median_r": -0.638,
+      "t_stat": -6.66,
+      "profit_factor": 0.66,
+      "total_r": -282.31,
+      "max_drawdown_r": 285.22,
+      "first_half_mean_r": -0.169,
+      "second_half_mean_r": -0.258,
+      "gross_mean_r": 0.001,
+      "gross_t": 0.04,
+      "avg_cost_r": 0.215,
+      "avg_risk_pips": 6.1,
+      "avg_rr": 2.23,
+      "target_rate": 18.2,
+      "exits": {
+       "target": 240,
+       "stop": 616,
+       "time": 464,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.21R after costs, t = -6.66.",
+      "skips": {
+       "trade already open": 238,
+       "target too close": 390,
+       "stop too tight": 2126
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1686,
+      "win_rate": 35.0,
+      "mean_r": -0.287,
+      "median_r": -1.111,
+      "t_stat": -9.35,
+      "profit_factor": 0.6,
+      "total_r": -484.18,
+      "max_drawdown_r": 487.99,
+      "first_half_mean_r": -0.272,
+      "second_half_mean_r": -0.303,
+      "gross_mean_r": -0.018,
+      "gross_t": -0.6,
+      "avg_cost_r": 0.269,
+      "avg_risk_pips": 6.9,
+      "avg_rr": 2.4,
+      "target_rate": 18.2,
+      "exits": {
+       "target": 307,
+       "stop": 855,
+       "time": 524,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.29R after costs, t = -9.35.",
+      "skips": {
+       "stop too tight": 1802,
+       "trade already open": 275,
+       "target too close": 451
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 1108,
+      "win_rate": 36.4,
+      "mean_r": -0.34,
+      "median_r": -0.714,
+      "t_stat": -10.05,
+      "profit_factor": 0.51,
+      "total_r": -376.78,
+      "max_drawdown_r": 377.73,
+      "first_half_mean_r": -0.334,
+      "second_half_mean_r": -0.346,
+      "gross_mean_r": -0.007,
+      "gross_t": -0.21,
+      "avg_cost_r": 0.333,
+      "avg_risk_pips": 5.9,
+      "avg_rr": 2.1,
+      "target_rate": 17.7,
+      "exits": {
+       "target": 196,
+       "stop": 502,
+       "time": 410,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.34R after costs, t = -10.05.",
+      "skips": {
+       "stop too tight": 2330,
+       "target too close": 403,
+       "trade already open": 212
+      }
      }
     }
    }
@@ -668,103 +3489,488 @@
   "All hours (00-24 UTC)": {
    "double": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 1498,
+     "win_rate": 36.8,
+     "mean_r": -0.233,
+     "median_r": -1.11,
+     "t_stat": -7.05,
+     "profit_factor": 0.67,
+     "total_r": -348.68,
+     "max_drawdown_r": 362.1,
+     "first_half_mean_r": -0.241,
+     "second_half_mean_r": -0.224,
+     "gross_mean_r": -0.003,
+     "gross_t": -0.08,
+     "avg_cost_r": 0.23,
+     "avg_risk_pips": 6.6,
+     "avg_rr": 2.04,
+     "target_rate": 27.0,
+     "exits": {
+      "target": 405,
+      "stop": 813,
+      "time": 273,
+      "gap": 7
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.23R after costs, t = -7.05."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 196,
+      "win_rate": 38.8,
+      "mean_r": -0.176,
+      "median_r": -1.097,
+      "t_stat": -1.96,
+      "profit_factor": 0.74,
+      "total_r": -34.45,
+      "max_drawdown_r": 41.01,
+      "first_half_mean_r": -0.256,
+      "second_half_mean_r": -0.095,
+      "gross_mean_r": 0.003,
+      "gross_t": 0.04,
+      "avg_cost_r": 0.179,
+      "avg_risk_pips": 6.2,
+      "avg_rr": 1.93,
+      "target_rate": 28.1,
+      "exits": {
+       "target": 55,
+       "stop": 105,
+       "time": 36,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.18R after costs, t = -1.96.",
+      "skips": {
+       "target too close": 122,
+       "stop too tight": 325
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 270,
+      "win_rate": 37.8,
+      "mean_r": -0.237,
+      "median_r": -1.143,
+      "t_stat": -3.03,
+      "profit_factor": 0.67,
+      "total_r": -64.05,
+      "max_drawdown_r": 67.48,
+      "first_half_mean_r": -0.281,
+      "second_half_mean_r": -0.193,
+      "gross_mean_r": 0.003,
+      "gross_t": 0.04,
+      "avg_cost_r": 0.24,
+      "avg_risk_pips": 6.6,
+      "avg_rr": 2.03,
+      "target_rate": 28.1,
+      "exits": {
+       "target": 76,
+       "stop": 147,
+       "time": 47,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.24R after costs, t = -3.03.",
+      "skips": {
+       "target too close": 163,
+       "stop too tight": 248
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 441,
+      "win_rate": 31.5,
+      "mean_r": -0.226,
+      "median_r": -1.109,
+      "t_stat": -3.43,
+      "profit_factor": 0.69,
+      "total_r": -99.73,
+      "max_drawdown_r": 110.96,
+      "first_half_mean_r": -0.287,
+      "second_half_mean_r": -0.165,
+      "gross_mean_r": -0.061,
+      "gross_t": -0.92,
+      "avg_cost_r": 0.166,
+      "avg_risk_pips": 7.9,
+      "avg_rr": 2.43,
+      "target_rate": 22.9,
+      "exits": {
+       "target": 101,
+       "stop": 268,
+       "time": 68,
+       "gap": 4
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.23R after costs, t = -3.43.",
+      "skips": {
+       "stop too tight": 183,
+       "target too close": 141
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 159,
+      "win_rate": 37.7,
+      "mean_r": -0.23,
+      "median_r": -0.617,
+      "t_stat": -2.36,
+      "profit_factor": 0.66,
+      "total_r": -36.55,
+      "max_drawdown_r": 43.56,
+      "first_half_mean_r": -0.021,
+      "second_half_mean_r": -0.436,
+      "gross_mean_r": 0.061,
+      "gross_t": 0.63,
+      "avg_cost_r": 0.291,
+      "avg_risk_pips": 6.0,
+      "avg_rr": 1.83,
+      "target_rate": 30.2,
+      "exits": {
+       "target": 48,
+       "stop": 77,
+       "time": 32,
+       "gap": 2
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.23R after costs, t = -2.36.",
+      "skips": {
+       "target too close": 123,
+       "stop too tight": 273
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 143,
+      "win_rate": 45.5,
+      "mean_r": -0.187,
+      "median_r": -0.684,
+      "t_stat": -1.97,
+      "profit_factor": 0.7,
+      "total_r": -26.77,
+      "max_drawdown_r": 32.91,
+      "first_half_mean_r": -0.249,
+      "second_half_mean_r": -0.127,
+      "gross_mean_r": 0.044,
+      "gross_t": 0.46,
+      "avg_cost_r": 0.231,
+      "avg_risk_pips": 5.5,
+      "avg_rr": 1.68,
+      "target_rate": 30.8,
+      "exits": {
+       "target": 44,
+       "stop": 69,
+       "time": 30,
+       "gap": 0
+      },
+      "verdict": "no_edge",
+      "verdict_reason": "Mean -0.19R after costs, t = -1.97.",
+      "skips": {
+       "target too close": 131,
+       "stop too tight": 319
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 180,
+      "win_rate": 37.8,
+      "mean_r": -0.27,
+      "median_r": -1.195,
+      "t_stat": -2.86,
+      "profit_factor": 0.63,
+      "total_r": -48.58,
+      "max_drawdown_r": 52.83,
+      "first_half_mean_r": -0.17,
+      "second_half_mean_r": -0.37,
+      "gross_mean_r": 0.027,
+      "gross_t": 0.29,
+      "avg_cost_r": 0.297,
+      "avg_risk_pips": 5.8,
+      "avg_rr": 1.92,
+      "target_rate": 27.8,
+      "exits": {
+       "target": 50,
+       "stop": 96,
+       "time": 33,
+       "gap": 1
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.27R after costs, t = -2.86.",
+      "skips": {
+       "stop too tight": 332,
+       "target too close": 124
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 109,
+      "win_rate": 37.6,
+      "mean_r": -0.354,
+      "median_r": -0.873,
+      "t_stat": -3.26,
+      "profit_factor": 0.51,
+      "total_r": -38.53,
+      "max_drawdown_r": 39.99,
+      "first_half_mean_r": -0.363,
+      "second_half_mean_r": -0.344,
+      "gross_mean_r": 0.003,
+      "gross_t": 0.03,
+      "avg_cost_r": 0.357,
+      "avg_risk_pips": 5.4,
+      "avg_rr": 1.65,
+      "target_rate": 28.4,
+      "exits": {
+       "target": 31,
+       "stop": 51,
+       "time": 27,
+       "gap": 0
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.35R after costs, t = -3.26.",
+      "skips": {
+       "stop too tight": 341,
+       "target too close": 134
+      }
      }
     }
    },
    "single": {
     "all": {
-     "n": 0,
-     "verdict": "insufficient",
-     "verdict_reason": "0 trades; needs 30."
+     "n": 25165,
+     "win_rate": 37.4,
+     "mean_r": -0.224,
+     "median_r": -0.722,
+     "t_stat": -29.23,
+     "profit_factor": 0.65,
+     "total_r": -5645.32,
+     "max_drawdown_r": 5646.97,
+     "first_half_mean_r": -0.219,
+     "second_half_mean_r": -0.23,
+     "gross_mean_r": 0.002,
+     "gross_t": 0.26,
+     "avg_cost_r": 0.226,
+     "avg_risk_pips": 7.1,
+     "avg_rr": 2.45,
+     "target_rate": 16.5,
+     "exits": {
+      "target": 4140,
+      "stop": 11835,
+      "time": 9112,
+      "gap": 78
+     },
+     "verdict": "negative",
+     "verdict_reason": "Mean -0.22R after costs, t = -29.23."
     },
     "pairs": {
      "EURUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 3409,
+      "win_rate": 40.3,
+      "mean_r": -0.149,
+      "median_r": -0.507,
+      "t_stat": -7.35,
+      "profit_factor": 0.75,
+      "total_r": -508.14,
+      "max_drawdown_r": 520.94,
+      "first_half_mean_r": -0.15,
+      "second_half_mean_r": -0.148,
+      "gross_mean_r": 0.021,
+      "gross_t": 1.02,
+      "avg_cost_r": 0.17,
+      "avg_risk_pips": 6.8,
+      "avg_rr": 2.36,
+      "target_rate": 16.7,
+      "exits": {
+       "target": 570,
+       "stop": 1544,
+       "time": 1289,
+       "gap": 6
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.15R after costs, t = -7.35.",
+      "skips": {
+       "stop too tight": 3645,
+       "target too close": 1208,
+       "trade already open": 546
+      }
      },
      "GBPUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 4410,
+      "win_rate": 37.8,
+      "mean_r": -0.197,
+      "median_r": -0.876,
+      "t_stat": -10.24,
+      "profit_factor": 0.7,
+      "total_r": -868.29,
+      "max_drawdown_r": 874.83,
+      "first_half_mean_r": -0.208,
+      "second_half_mean_r": -0.186,
+      "gross_mean_r": 0.03,
+      "gross_t": 1.55,
+      "avg_cost_r": 0.227,
+      "avg_risk_pips": 7.2,
+      "avg_rr": 2.53,
+      "target_rate": 17.3,
+      "exits": {
+       "target": 762,
+       "stop": 2146,
+       "time": 1489,
+       "gap": 13
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.20R after costs, t = -10.24.",
+      "skips": {
+       "stop too tight": 2917,
+       "target too close": 1221,
+       "trade already open": 718
+      }
      },
      "USDJPY": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 5612,
+      "win_rate": 36.1,
+      "mean_r": -0.161,
+      "median_r": -1.078,
+      "t_stat": -8.73,
+      "profit_factor": 0.76,
+      "total_r": -900.85,
+      "max_drawdown_r": 908.01,
+      "first_half_mean_r": -0.164,
+      "second_half_mean_r": -0.157,
+      "gross_mean_r": -0.005,
+      "gross_t": -0.26,
+      "avg_cost_r": 0.156,
+      "avg_risk_pips": 8.9,
+      "avg_rr": 3.06,
+      "target_rate": 15.7,
+      "exits": {
+       "target": 883,
+       "stop": 3056,
+       "time": 1639,
+       "gap": 34
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.16R after costs, t = -8.73.",
+      "skips": {
+       "stop too tight": 1946,
+       "target too close": 1033,
+       "trade already open": 861
+      }
      },
      "USDCHF": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2894,
+      "win_rate": 37.6,
+      "mean_r": -0.285,
+      "median_r": -0.575,
+      "t_stat": -13.54,
+      "profit_factor": 0.56,
+      "total_r": -825.6,
+      "max_drawdown_r": 825.6,
+      "first_half_mean_r": -0.238,
+      "second_half_mean_r": -0.332,
+      "gross_mean_r": -0.002,
+      "gross_t": -0.09,
+      "avg_cost_r": 0.283,
+      "avg_risk_pips": 6.3,
+      "avg_rr": 2.19,
+      "target_rate": 16.8,
+      "exits": {
+       "target": 486,
+       "stop": 1275,
+       "time": 1128,
+       "gap": 5
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.28R after costs, t = -13.54.",
+      "skips": {
+       "stop too tight": 3889,
+       "target too close": 1292,
+       "trade already open": 509
+      }
      },
      "AUDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2877,
+      "win_rate": 38.8,
+      "mean_r": -0.221,
+      "median_r": -0.45,
+      "t_stat": -10.94,
+      "profit_factor": 0.63,
+      "total_r": -635.21,
+      "max_drawdown_r": 637.33,
+      "first_half_mean_r": -0.215,
+      "second_half_mean_r": -0.226,
+      "gross_mean_r": -0.002,
+      "gross_t": -0.1,
+      "avg_cost_r": 0.219,
+      "avg_risk_pips": 6.0,
+      "avg_rr": 2.14,
+      "target_rate": 16.2,
+      "exits": {
+       "target": 467,
+       "stop": 1200,
+       "time": 1206,
+       "gap": 4
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.22R after costs, t = -10.94.",
+      "skips": {
+       "stop too tight": 4061,
+       "target too close": 1318,
+       "trade already open": 500
+      }
      },
      "USDCAD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 3536,
+      "win_rate": 35.9,
+      "mean_r": -0.291,
+      "median_r": -0.645,
+      "t_stat": -14.82,
+      "profit_factor": 0.56,
+      "total_r": -1028.45,
+      "max_drawdown_r": 1031.68,
+      "first_half_mean_r": -0.28,
+      "second_half_mean_r": -0.302,
+      "gross_mean_r": -0.015,
+      "gross_t": -0.76,
+      "avg_cost_r": 0.276,
+      "avg_risk_pips": 6.6,
+      "avg_rr": 2.25,
+      "target_rate": 16.8,
+      "exits": {
+       "target": 593,
+       "stop": 1603,
+       "time": 1329,
+       "gap": 11
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.29R after costs, t = -14.82.",
+      "skips": {
+       "target too close": 1258,
+       "stop too tight": 3747,
+       "trade already open": 622
+      }
      },
      "NZDUSD": {
-      "n": 0,
-      "verdict": "insufficient",
-      "verdict_reason": "0 trades; needs 30.",
-      "skips": {}
+      "n": 2427,
+      "win_rate": 36.0,
+      "mean_r": -0.362,
+      "median_r": -0.589,
+      "t_stat": -17.03,
+      "profit_factor": 0.46,
+      "total_r": -878.78,
+      "max_drawdown_r": 879.07,
+      "first_half_mean_r": -0.363,
+      "second_half_mean_r": -0.362,
+      "gross_mean_r": -0.025,
+      "gross_t": -1.18,
+      "avg_cost_r": 0.337,
+      "avg_risk_pips": 5.8,
+      "avg_rr": 1.99,
+      "target_rate": 15.6,
+      "exits": {
+       "target": 379,
+       "stop": 1011,
+       "time": 1032,
+       "gap": 5
+      },
+      "verdict": "negative",
+      "verdict_reason": "Mean -0.36R after costs, t = -17.03.",
+      "skips": {
+       "target too close": 1302,
+       "stop too tight": 4376,
+       "trade already open": 425
+      }
      }
     }
    }
