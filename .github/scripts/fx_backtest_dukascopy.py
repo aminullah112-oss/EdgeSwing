@@ -7,10 +7,11 @@ Dukascopy publishes free historical 1-minute candles per day:
   int32 seconds from 00:00 UTC, int32 open, int32 close, int32 low, int32 high (in points), float32 volume.
 The script rebuilds 5-minute bars from them and runs fx.run() unchanged: same rules, same costs.
 
-Usage: python fx_backtest_dukascopy.py START END OUTDIR   (dates YYYY-MM-DD; writes OUTDIR/fx_crt_backtest.{json,md})
+Usage: python fx_backtest_dukascopy.py START END OUTDIR [PAIR]   (dates YYYY-MM-DD; writes OUTDIR/fx_crt_backtest.{json,md};\n       with PAIR and FX_CACHE_DIR set, only downloads that pair into the cache)
 """
 import concurrent.futures as cf
 import datetime as dt
+import gzip
 import json
 import lzma
 import os
@@ -82,7 +83,27 @@ def to_m5(m1):
     return out
 
 
+CACHE = os.environ.get("FX_CACHE_DIR", "")
+
+
 def load_pair(pair, start, end, workers=8):
+    """Downloads once; with FX_CACHE_DIR set, the 5-minute bars are kept there so a rerun skips the download."""
+    cpath = os.path.join(CACHE, f"{pair}_{start}_{end}.json.gz") if CACHE else ""
+    if cpath and os.path.exists(cpath):
+        with gzip.open(cpath, "rt") as f:
+            c = json.load(f)
+        return [{"t": fx.parse_ts(b[0]), "o": b[1], "h": b[2], "l": b[3], "c": b[4]} for b in c["bars"]], c["m1"], []
+    if os.environ.get("FX_OFFLINE"):
+        return [], 0, ["not in cache"]
+    bars, n1, failed = _download(pair, start, end, workers)
+    if cpath and not failed:
+        os.makedirs(CACHE, exist_ok=True)
+        with gzip.open(cpath, "wt") as f:
+            json.dump({"m1": n1, "bars": [[fx.fmt_ts(b["t"]), b["o"], b["h"], b["l"], b["c"]] for b in bars]}, f)
+    return bars, n1, failed
+
+
+def _download(pair, start, end, workers):
     days = [start + dt.timedelta(days=k) for k in range((end - start).days + 1)]
     days = [d for d in days if d.weekday() != 5]  # Saturday never trades
     blobs, failed = {}, []
@@ -133,10 +154,14 @@ VARIANTS = [  # robustness checks, not a search for the best setting: the page k
 ]
 
 
-def main(start_s, end_s, outdir):
+def main(start_s, end_s, outdir, only=None):
+    """only=PAIR: download that pair into FX_CACHE_DIR and stop (one parallel CI job per pair).
+    Otherwise analyse all pairs, loading cached bars where present."""
     start, end = dt.date.fromisoformat(start_s), dt.date.fromisoformat(end_s)
     data, meta = {}, {}
     for sym, _y, _td, pip, cost in fx.PAIRS:
+        if only and sym != only:
+            continue
         t0 = time.time()
         bars, n1, failed = load_pair(sym, start, end)
         data[sym] = bars
@@ -148,6 +173,11 @@ def main(start_s, end_s, outdir):
         if STATS["records"] and STATS["invalid"] > 0.05 * STATS["records"]:
             raise SystemExit(f"{sym}: {STATS['invalid']} of {STATS['records']} records fail the OHLC check; field order is wrong")
         STATS.update(records=0, invalid=0)
+    if only:
+        return
+    missing = [p[0] for p in fx.PAIRS if not data.get(p[0])]
+    if missing:
+        print("No bars for:", missing, flush=True)
 
     res = {"period": [start_s, end_s], "source": "Dukascopy BID 1-minute candles -> 5-minute bars",
            "rules": fx.RULES, "costs_pips": {p[0]: p[4] for p in fx.PAIRS}, "data": meta, "variants": {}}
@@ -157,7 +187,7 @@ def main(start_s, end_s, outdir):
         for variant in ("double", "single"):
             all_t, per_pair = [], {}
             for sym, _y, _td, pip, cost in fx.PAIRS:
-                bars = data[sym]
+                bars = data.get(sym, [])
                 trades, skips, _ = fx.run(bars, pip, cost, rules, variant)
                 for t in trades:
                     t["_t"] = bars[t["signal_i"]]["t"]
@@ -217,4 +247,4 @@ def report(res):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

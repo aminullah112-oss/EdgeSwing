@@ -1,5 +1,6 @@
 # Temporary: one-off multi-year backtest of the forex page's double-sweep CRT rule.
 # Runs only on pushes to the development branch and commits its report back; removed before merging.
+# Each pair downloads in its own job (in parallel); the analysis job combines them.
 name: FX CRT research backtest
 on:
   push:
@@ -10,17 +11,54 @@ permissions:
 concurrency:
   group: fx-research
   cancel-in-progress: true
+env:
+  START: '2024-01-01'
+  END: '2026-12-11'
 jobs:
-  backtest:
+  download:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD, NZDUSD]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Backtest on Dukascopy 1-minute bars
-        run: python .github/scripts/fx_backtest_dukascopy.py 2024-01-01 2026-12-11 research
+      - name: Download ${{ matrix.pair }} 1-minute bars from Dukascopy
+        timeout-minutes: 65
+        env:
+          FX_CACHE_DIR: fxcache
+        run: python .github/scripts/fx_backtest_dukascopy.py "$START" "$END" research ${{ matrix.pair }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bars-${{ matrix.pair }}
+          path: fxcache
+          if-no-files-found: warn
+          retention-days: 3
+  analyse:
+    needs: download
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          path: fxcache
+          pattern: bars-*
+          merge-multiple: true
+      - name: Backtest
+        env:
+          FX_CACHE_DIR: fxcache
+          FX_OFFLINE: '1'
+        run: ls -la fxcache || true; python .github/scripts/fx_backtest_dukascopy.py "$START" "$END" research
       - name: Commit report
         if: always() && hashFiles('research/fx_crt_backtest.json') != ''
         run: |
@@ -28,4 +66,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/fx_crt_backtest.json research/fx_crt_backtest.md
           git commit -m "FX CRT research backtest results [skip ci]"
-          git push
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push
