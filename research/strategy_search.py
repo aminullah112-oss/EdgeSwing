@@ -13,8 +13,8 @@ Design
   * Verdict on the one selected candidate: it SURVIVES if its OOS Sharpe beats the OOS benchmark's and its OOS
     annual return (CAGR) is positive, after costs (and, for BTC, tax). Every candidate's OOS figures are reported,
     but only the pre-selected one gets a verdict: picking the best OOS row afterwards would be the same mistake again.
-  * Benchmarks: buy-and-hold of the asset (BTC, GOLDBEES); for NSE, the NIFTY 50 price index (dividends excluded,
-    which flatters the strategies by roughly 1.3% a year).
+  * Benchmarks: buy-and-hold of the asset (BTC, GOLDBEES); for NSE, the NIFTY 50 price index. Dividends are
+    excluded on both sides (bhavcopy prices fall on ex-dates too), so the comparison is like for like.
 
 Costs (round trip): BTC 0.40%, GOLDBEES 0.15%, NSE stocks 0.35% (STT 0.1% each side on delivery, stamp duty,
 exchange and GST charges, plus slippage). BTC: 31.2% tax on each winning trade, no loss set-off (India VDA rules),
@@ -257,14 +257,18 @@ def load_nse(root):
     frames = []
     for path in sorted(glob.glob(os.path.join(root, "data", "archive", "*.csv.gz"))):
         with gzip.open(path, "rt") as f:
-            frames.append(pd.read_csv(f, usecols=["date", "symbol", "open", "high", "low", "close", "value"]))
+            frames.append(pd.read_csv(f, usecols=["date", "symbol", "open", "high", "low", "close", "volume", "value"]))
     df = pd.concat(frames, ignore_index=True)
+    # Files from 2025-10 on have no traded value; close x volume matches it within 1% where both exist.
+    df["value"] = df["value"].fillna(df["close"] * df["volume"])
     df["date"] = pd.to_datetime(df["date"])
     nifty = df[df.symbol == "NIFTY50"].set_index("date")["close"].sort_index()
+    nifty = nifty[~nifty.index.duplicated(keep="last")]   # a few dates appear twice in the archive
     bad = df.symbol.str.upper().isin(etfs) | df.symbol.str.contains("NIFTY|BEES|ETF|GOLD|LIQUID|SENSEX", case=False, regex=True)
     df = df[~bad]
     piv = {k: df.pivot_table(index="date", columns="symbol", values=k, aggfunc="last") for k in ("open", "high", "low", "close", "value")}
-    idx = piv["close"].index
+    idx, cols = piv["close"].index, piv["close"].columns
+    piv = {k: v.reindex(index=idx, columns=cols) for k, v in piv.items()}   # some early files lack traded value
     o, h, l, c, events = adjust_panel(piv["open"], piv["high"], piv["low"], piv["close"])
     # an open more than 20% from the previous close (outside any circuit band) is a bad print: use the previous close
     prev = c.shift(1)
