@@ -101,7 +101,7 @@ The edge holds across rebalance timing (t = 2.5–3.6 for 5, 10 and 15 sessions 
 
 ### Gold swing page
 
-`gold.html` (sidebar → **Gold and crypto → Gold swing**) applies four long swing setups to NSE gold ETFs and four short setups meant for MCX gold futures, and publishes backtest evidence next to each one. `.github/scripts/gold.py` builds it.
+`gold.html` (sidebar → **Gold, crypto, forex → Gold swing**) applies four long swing setups to NSE gold ETFs and four short setups meant for MCX gold futures, and publishes backtest evidence next to each one. `.github/scripts/gold.py` builds it.
 
 - **Data:** gold ETFs are EQ-series rows in the same NSE bhavcopy, but the main pipeline excludes ETFs. `gold.py` keeps its own store in `data/gold/history.csv`. Each run fetches new sessions, then spends up to `GOLD_BACKFILL_SECONDS` (900) walking back towards January 2013, so the long history builds over the first few runs. `data/gold/state.json` holds the backfill cursor.
 - **Instrument:** signals and the backtest use GOLDBEES, the oldest and most liquid gold ETF. Unit splits are detected from the close series (a ratio near 2, 5, 10 ... 100 between consecutive closes) and back-adjusted. A liquidity table lists every gold ETF by 20-session turnover.
@@ -117,7 +117,7 @@ The workflow step is non-blocking. `python .github/scripts/gold.py build` rebuil
 
 ### BTC swing page
 
-`btc.html` (sidebar → **Gold and crypto → BTC swing**) runs the gold page's eight setups, unchanged, on daily bitcoin candles. `.github/scripts/btc.py` builds it, and both pages share `.github/scripts/swing_engine.py` (indicators, setups, trade simulation, statistics and verdicts).
+`btc.html` (sidebar → **Gold, crypto, forex → BTC swing**) runs the gold page's eight setups, unchanged, on daily bitcoin candles. `.github/scripts/btc.py` builds it, and both pages share `.github/scripts/swing_engine.py` (indicators, setups, trade simulation, statistics and verdicts).
 
 - **Data:** Coinbase Exchange BTC-USD daily candles from 2015-07-20, no API key. Coinbase is US-hosted, so it works from GitHub's runners; Binance's API refuses US traffic. Kraken's public OHLC (last 720 days) is the fallback. Candles close at 00:00 UTC, and the current day's candle is never stored. History lives in `data/btc/history.csv`; each run re-downloads the last 3 stored days in case the exchange revised them.
 - **Schedule:** bitcoin trades on weekends, so the workflow also runs daily at 00:23 UTC (05:53 IST). The NSE steps run in that slot too and change nothing when there is no new NSE file.
@@ -127,6 +127,18 @@ The workflow step is non-blocking. `python .github/scripts/gold.py build` rebuil
 - **Freshness:** active signals are hidden when the latest candle is more than 2 days old.
 
 `python .github/scripts/btc.py build` rebuilds `data/btc/btc.json` from stored history without downloading.
+
+### Forex scalping page (double-sweep CRT)
+
+`fx.html` (sidebar → **Gold, crypto, forex → Forex scalping**) scans the seven major pairs (EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD, NZDUSD) for double-sweep candle-range (CRT) setups on 5-minute bars.
+
+- **Rule:** the previous complete H1 candle is the range. During the next hour, once 5-minute bars have traded more than 0.5 pip beyond both its high and its low, the first 5-minute close back inside the range is the signal, against the side swept last. A bar that sweeps both sides voids the hour. Entry at the next bar's open, stop 1 pip beyond the last sweep's extreme, target the far side of the range, exit after 12 bars (1 hour). Skipped if the stop is under 4 pips or the target under 1R. Signals only 07:00–16:00 UTC, Monday–Friday. A single-sweep version (fade the first sweep) is reported as a comparison.
+- **Costs:** each pair pays a round-trip cost in pips (EURUSD 1.0, GBPUSD 1.4, USDJPY 1.1, USDCHF 1.6, AUDUSD 1.2, USDCAD 1.6, NZDUSD 1.8), which is a large share of R at scalping stop sizes. The page shows mean R before and after costs.
+- **Backtest data:** `.github/scripts/fx.py` downloads Yahoo Finance 5-minute bars (Yahoo keeps about 60 days) and merges them into `data/fx/<PAIR>.csv`, so history grows with every workflow run. Verdicts need 30 trades, t ≥ 2 and positive results in both halves.
+- **Live signals:** a scheduled workflow is far too slow for 5-minute signals, so `fx.js` runs the same rule in the browser on Twelve Data 5-minute bars, using a free API key the visitor pastes in. The key stays in that browser's localStorage and is sent only to Twelve Data. It refreshes 25 seconds after each 5-minute close inside the signal window (7 credits per refresh, about 760 of the free plan's 800 a day). `tests/test_fx.py` checks that the Python and JavaScript versions produce identical trades.
+- **India:** residents may trade forex only on recognised Indian exchanges through SEBI-registered brokers; of these pairs only EUR-USD, GBP-USD and USD-JPY are listed (futures and options), and offshore forex/CFD brokers are on the RBI Alert List. The page says so at the top.
+
+`python .github/scripts/fx.py build` rebuilds `data/fx/fx.json` from stored bars without downloading.
 
 ### Multi-year research archive
 
@@ -219,6 +231,7 @@ Accepted dates include `YYYY-MM-DD`, `DD-MMM-YYYY` and unambiguous numeric day/m
 - `gold.html`, `gold.js`, `.github/scripts/gold.py`, `data/gold/`: gold swing page, its pipeline and data
 - `btc.html`, `btc.js`, `.github/scripts/btc.py`, `data/btc/`: BTC swing page, its pipeline and data
 - `.github/scripts/swing_engine.py`: setups, backtest and verdicts shared by the gold and BTC pages
+- `fx.html`, `fx.js`, `.github/scripts/fx.py`, `data/fx/`: forex scalping page (double-sweep CRT), its pipeline and 5-minute data
 - `.github/workflows/refresh-edge-nse.yml`: scheduled and manual trigger
 - `.github/scripts/update_nse_data.py`: source ingestion, validation, indicators, screen and JSON generation
 - `data/history.csv`: normalized rolling OHLCV history with listed ETFs excluded (populated by Actions)

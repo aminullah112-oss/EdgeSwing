@@ -14,6 +14,9 @@ on:
       - 'btc.js'
       - '.github/scripts/btc.py'
       - '.github/scripts/swing_engine.py'
+      - 'fx.html'
+      - 'fx.js'
+      - '.github/scripts/fx.py'
       - 'styles.css'
       - 'README.md'
       - '.github/scripts/update_nse_data.py'
@@ -101,13 +104,20 @@ jobs:
         timeout-minutes: 10
         run: python .github/scripts/btc.py
 
+      - name: Update forex 5-minute history and forex scalping page data
+        # Non-blocking. Yahoo 5-minute bars for the seven majors (last 60 days per request, 7 requests),
+        # merged into data/fx so the backtest history grows with every run.
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python .github/scripts/fx.py
+
       - name: Commit latest history and scan results
         if: always() && !cancelled()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/history.csv data/latest_screen.json data/last_run.json data/etf_symbols.csv
-          for f in data/index_constituents.csv data/nse_equity_list.csv data/archive data/momentum data/gold data/btc; do if [ -e "$f" ]; then git add "$f"; fi; done
+          for f in data/index_constituents.csv data/nse_equity_list.csv data/archive data/momentum data/gold data/btc data/fx; do if [ -e "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then
             echo "No changes in history or screen output."
           else
@@ -128,13 +138,14 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/assets _site/data
-          cp index.html app.js markets.js styles.css gold.html gold.js btc.html btc.js .nojekyll _site/
+          cp index.html app.js markets.js styles.css gold.html gold.js btc.html btc.js fx.html fx.js .nojekyll _site/
           cp -R assets/. _site/assets/
           mkdir -p _site/arr-market-intelligence
           cp -R arr-market-intelligence/frontend/. _site/arr-market-intelligence/
           cp data/latest_screen.json _site/data/latest_screen.json
           if [ -f data/gold/gold.json ]; then mkdir -p _site/data/gold && cp data/gold/gold.json _site/data/gold/gold.json; else echo "::warning::Gold page data missing; the gold page will show a notice."; fi
           if [ -f data/btc/btc.json ]; then mkdir -p _site/data/btc && cp data/btc/btc.json _site/data/btc/btc.json; else echo "::warning::BTC page data missing; the BTC page will show a notice."; fi
+          if [ -f data/fx/fx.json ]; then mkdir -p _site/data/fx && cp data/fx/fx.json _site/data/fx/fx.json; else echo "::warning::Forex page data missing; the forex page will show a notice."; fi
           if [ -f data/market/snapshot.json ]; then cp -R data/market _site/data/market; else echo "::warning::Market explorer dataset missing; explorer views will show a notice."; fi
 
       - name: Upload website artifact

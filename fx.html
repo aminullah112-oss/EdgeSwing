@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="EDGE NSE forex scalping research: double-sweep CRT signals on 5-minute bars of the seven major pairs, with a backtest after spread and commission.">
+  <title>Forex scalping · double-sweep CRT — EDGE NSE</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .fx-mark{background:linear-gradient(145deg,#8fd3ff,#3d8bff);color:#04142e;box-shadow:0 6px 25px #3d8bff2b}
+    .g-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:30px}
+    .g-card{padding:16px 18px;display:grid;gap:10px;align-content:start}
+    .g-card.is-active{border-color:#7a6224;box-shadow:inset 3px 0 var(--amber)}
+    .g-card h3{margin:0;font-size:14px;letter-spacing:-.02em}
+    .g-card p{margin:0;color:var(--muted);font-size:11px}
+    .g-row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .g-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .g-kv div{background:#0d1627;border:1px solid #213049;border-radius:9px;padding:8px 10px}
+    .g-kv span{display:block;font-size:8px;letter-spacing:.12em;color:#73839d;font-weight:800}
+    .g-kv strong{font-size:13px}
+    .v-supported{color:#85e6c4;background:#163e35}
+    .v-weak{color:#ffd091;background:#493520}
+    .v-no_edge,.v-insufficient{color:#a2b0c6;background:#222e43}
+    .v-negative{color:#ffb3bc;background:#4a1f2a}
+    .pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--muted2)}
+    .g-chart{padding:8px 12px 12px}
+    .g-chart svg{width:100%;height:340px;display:block}
+    .g-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--muted);padding:0 18px 14px}
+    .g-legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+    .g-settings{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+    .g-settings label{display:grid;gap:4px;font-size:9px;letter-spacing:.1em;color:#73839d;font-weight:800}
+    .g-settings input{width:130px;background:#0d1627;border:1px solid #2b3a54;border-radius:8px;color:var(--text);padding:8px 10px}
+    .g-section{margin-bottom:30px}
+    .g-notes{padding:16px 18px;color:#aab7cc;font-size:12px;line-height:1.6}
+    .g-notes li{margin-bottom:6px}
+    .side-long{color:#85e6c4;background:#163e35}.side-short{color:#ffb3bc;background:#4a1f2a}
+    .g-lots{width:100%;border-collapse:collapse;white-space:normal;table-layout:fixed}
+    .g-lots td,.g-lots th{padding:6px 4px;border-bottom:1px solid #213049;font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
+    .g-lots th{font-size:8px;letter-spacing:.06em}
+    .g-card .g-row .metric-tag{white-space:normal;text-align:right}
+    @media (max-width:700px){.g-kv{grid-template-columns:repeat(2,minmax(0,1fr))}.g-chart svg{height:260px}}
+    .fx-live-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;justify-content:space-between;margin-bottom:12px}
+    .fx-live-bar .g-settings input#fxKey{width:220px}
+    .fx-btn{background:#13213a;border:1px solid #2b3a54;color:var(--text);border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700;cursor:pointer}
+    .fx-btn:hover{border-color:#3d8bff}
+    .g-settings label.fx-check{display:flex;gap:6px;align-items:center;font-size:11px;letter-spacing:0;font-weight:600;color:var(--muted);padding-bottom:8px}
+    .g-settings label.fx-check input{width:auto;padding:0;margin:0}
+    #fxLiveStatus{font-size:11px;color:var(--muted);margin:0 0 12px}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./" aria-label="EDGE NSE home">
+        <span class="brand-mark">E<span>+</span></span>
+        <span class="brand-copy"><strong>EDGE <em>NSE</em></strong><small>RESEARCH TERMINAL</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link" href="./"><span class="nav-icon">←</span> Equity terminal</a>
+        <a class="nav-link" href="gold.html"><span class="nav-icon" style="color:var(--amber)">◆</span> Gold swing</a>
+        <a class="nav-link" href="btc.html"><span class="nav-icon" style="color:#f7931a">₿</span> BTC swing</a>
+        <span class="nav-item active"><span class="nav-icon" style="color:#3d8bff">⇅</span> Forex scalping</span>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mode-card"><span class="mode-dot"></span><div><strong>Research mode</strong><small>No live orders enabled</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark fx-mark">⇅</span><strong>FX SCALPING</strong></div>
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Forex scalping</strong></div>
+        <div class="topbar-right"><span class="market-pill"><i></i> 7 MAJORS · M5 / H1</span></div>
+      </header>
+
+      <div class="content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">DOUBLE-SWEEP CRT · 5-MINUTE BARS · H1 RANGE</div>
+            <h1>Forex scalping signals<span class="heading-period">.</span></h1>
+            <p class="subheading">The seven major pairs, scanned for double-sweep candle-range setups: the previous hour's high and low both taken out, then a close back inside. Live signals run in your browser; the backtest below shows whether the pattern has paid after costs. Research, not advice.</p>
+          </div>
+        </div>
+
+        <div id="fxNotices"></div>
+
+        <div class="metric-grid" id="fxMetrics"></div>
+
+        <div class="section-row"><div><h2>Live scanner</h2><p>Checks each pair on every 5-minute close during the signal window. A signal means: enter at the open of the bar now forming.</p></div></div>
+        <div class="fx-live-bar">
+          <div class="g-settings">
+            <label>TWELVE DATA API KEY<input id="fxKey" type="text" autocomplete="off" spellcheck="false" placeholder="paste your free key"></label>
+            <button class="fx-btn" id="fxKeySave">Save</button>
+            <button class="fx-btn" id="fxKeyClear">Forget</button>
+            <button class="fx-btn" id="fxRefresh">Refresh</button>
+            <label class="fx-check"><input id="fxNotify" type="checkbox"> Notify on signal</label>
+          </div>
+          <div class="g-settings">
+            <label>ACCOUNT (USD)<input id="fxAccount" type="number" min="100" step="100"></label>
+            <label>RISK / TRADE (%)<input id="fxRisk" type="number" min="0.05" max="5" step="0.05"></label>
+          </div>
+        </div>
+        <p id="fxLiveStatus"></p>
+        <div class="g-cards" id="fxLive"></div>
+
+        <div class="section-row"><div><h2>Backtest evidence</h2><p id="fxEvidenceSub"></p></div></div>
+        <div class="panel g-section">
+          <div class="table-wrap"><table><thead><tr><th>PAIR</th><th>TRADES</th><th>WIN %</th><th>TARGET HIT %</th><th>MEAN R</th><th>T-STAT</th><th>PROFIT FACTOR</th><th>MAX DD (R)</th><th>AVG STOP · COST</th><th>1ST / 2ND HALF</th><th>VERDICT</th></tr></thead><tbody id="fxEvidence"></tbody></table></div>
+        </div>
+
+        <div class="section-row"><div><h2>By session</h2><p>Signal time in UTC. London 07:00–12:00, overlap 12:00–16:00.</p></div></div>
+        <div class="panel g-section"><div class="table-wrap"><table><thead><tr><th>SESSION</th><th>DOUBLE · TRADES</th><th>MEAN R</th><th>WIN %</th><th>SINGLE · TRADES</th><th>MEAN R</th><th>WIN %</th></tr></thead><tbody id="fxSessions"></tbody></table></div></div>
+
+        <div class="section-row"><div><h2>Signals skipped by the rules</h2><p>Double-sweep signals that were not traded, and why.</p></div></div>
+        <div class="panel g-section"><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>STOP UNDER MINIMUM</th><th>TARGET UNDER 1R</th><th>ENTRY BEYOND STOP</th><th>TRADE ALREADY OPEN</th></tr></thead><tbody id="fxSkips"></tbody></table></div></div>
+
+        <div class="section-row"><div><h2>Recent backtest trades</h2><p>Times in UTC (IST = UTC + 5:30).</p></div></div>
+        <div class="panel g-section">
+          <div class="panel-toolbar"><div class="tab-group" id="fxTradeTabs"></div></div>
+          <div class="table-wrap"><table><thead><tr><th>SIGNAL</th><th>PAIR</th><th>SIDE</th><th>ENTRY</th><th>STOP</th><th>TARGET</th><th>STOP PIPS</th><th>R:R</th><th>EXIT</th><th>REASON</th><th>R</th></tr></thead><tbody id="fxTrades"></tbody></table></div>
+        </div>
+
+        <div class="section-row"><div><h2>Method and limits</h2></div></div>
+        <div class="panel g-section"><ul class="g-notes" id="fxNotes"></ul></div>
+      </div>
+    </main>
+  </div>
+  <script src="fx.js"></script>
+</body>
+</html>
