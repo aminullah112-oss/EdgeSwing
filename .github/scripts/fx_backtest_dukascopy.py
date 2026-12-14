@@ -309,6 +309,8 @@ def main(start_s, end_s, outdir, only=None):
     missing = [p[0] for p in fx.PAIRS if not data.get(p[0])]
     if missing:
         print("No bars for:", missing, flush=True)
+    if len(missing) == len(fx.PAIRS):
+        raise SystemExit("No pair has data; nothing to analyse (and no report is written).")
 
     names = {"dukascopy": "Dukascopy", "fxcm": "FXCM public candle files"}
     used = sorted({names.get(m.get("source"), str(m.get("source"))) for m in meta.values() if m.get("m5_bars")})
