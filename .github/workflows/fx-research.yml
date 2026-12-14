@@ -31,6 +31,7 @@ jobs:
         timeout-minutes: 55
         env:
           FX_CACHE_DIR: fxcache
+          FX_SOURCE: fxcm   # Dukascopy times out from GitHub's runners; FXCM's files answer in seconds
         run: python .github/scripts/fx_backtest_dukascopy.py "$START" "$END" research ${{ matrix.pair }}
       - uses: actions/upload-artifact@v4
         if: always()
